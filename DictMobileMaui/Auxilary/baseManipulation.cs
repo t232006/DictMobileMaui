@@ -18,7 +18,7 @@ namespace IndDictionary
 	public class baseManipulation: INotifyPropertyChanged
 	{
 		private uint? FBDID;
-		private bool showAll;
+		//private bool showAll;
 		private WhatToShow wts;
 		private DateTime _LastGetUpdate;
 		private DateTime _LastPostUpdate;
@@ -108,10 +108,10 @@ namespace IndDictionary
 		private IEnumerable<dict> showTableDict(bool _showAll, WhatToShow _wts)
 		{
             //wts = _wts;
-            showAll = _showAll;
+            //showAll = _showAll;
 
-            return itemsD
-                .Where(d => showAll || d.Usersel)
+              return itemsD
+				.Where(d => _showAll || d.Usersel)
                 .Where(d => _wts switch
                 {
                     WhatToShow.words => !d.Phrase,
@@ -297,7 +297,7 @@ namespace IndDictionary
 						break;
 					}
 				case 2:
-					{
+					    {
 						try
 						{
 							result = showTableDict(true, WhatToShow.alltogether).Max(p => p.DateRec).ToString();
@@ -322,7 +322,10 @@ namespace IndDictionary
 
 		public void doSelectedToTopic(string Topic)
 		{
-			string request = $"update dict set topic = (select distinct id from topic where name='{Topic}') where usersel=true and isDeleted=false";
+			string curTime = datesCorrection.toCorrectDate(DateTime.Now.ToString());
+            string request = $"update dict set topic = (select distinct id from topic where name='{Topic}')," +
+										     $"Modification_Time='{curTime}'" +
+				$" where usersel=true and isDeleted=false";
 			database.Query<dict>(request);
 		}
 
@@ -345,20 +348,20 @@ namespace IndDictionary
 				.ToList();
 		}
 		//------------forms list of dates or topics depending on T----------------------
-		public IEnumerable<T> showTopicsDates<T>(bool _showAll) where T : new()
+		public IEnumerable<T> showTopicsDates<T>() where T : new()
 		{
-			showAll = _showAll;
+			//showAll = _showAll;
 			string request;
 			if (typeof(T).Equals(typeof(dict)))
 			{
 				request = "select distinct DateRec from Dict where isDeleted=false";
-				if (showAll == false) request += " and Usersel=true ";
+				if (((App)Application.Current).ShowAll == false) request += " and Usersel=true ";
 				return (IEnumerable<T>)database.Query<dict>(request).OrderByDescending(t => DateTime.Parse(t.DateRec));
 			}
 			else
 			{
 				request = "SELECT DISTINCT Name FROM Topic left JOIN Dict ON Topic.ID=Dict.Topic where topic.isDeleted=false";
-				if (showAll == false) request += " and Usersel=true";
+				if (((App)Application.Current).ShowAll == false) request += " and Usersel=true";
 				return (IEnumerable<T>)database.Query<topic>(request).OrderByDescending(t => t.id);
 			}
 		}
@@ -402,7 +405,7 @@ namespace IndDictionary
 				args.AddRange(topicsId.Cast<object>());
 			}
 			
-			string MainFilter = (showAll==true)
+			string MainFilter = (((App)Application.Current).ShowAll==true)
 									? $"UserSel=true or {Filter}"
 									: $"UserSel=true and {Filter}";
 

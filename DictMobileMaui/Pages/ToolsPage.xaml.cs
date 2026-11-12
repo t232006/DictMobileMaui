@@ -8,20 +8,21 @@ namespace IndDictionary
 	[XamlCompilation(XamlCompilationOptions.Compile)]
 	public partial class ToolsPage : ContentPage
 	{
-		bool showAll = true;
+		//bool showAll = true;
 		WhatToShow wts = WhatToShow.alltogether;
 		WordPage detail;
 		public ToolsPage(WordPage Detail)
 		{
 			InitializeComponent();
 			//if (Detail.transl) Title = "Translation"; else Title = "Word";
+			
 			detail = Detail;
 			NavigationButtons navButtons = new NavigationButtons(Detail);
 			forNavButtons.Children.Add(navButtons);
 		}
 		protected override void OnDisappearing()
 		{
-			detail.PassParams(showAll, wts);
+			detail.PassParams(wts);
 			base.OnDisappearing();
 		}
 
@@ -65,19 +66,12 @@ namespace IndDictionary
 			App.Database.ResetSelection(); App.Database.ResetSelection(); //double reset. Unknown error!
             await DisplayAlert("Confirmation", "Selection has been droped", "OK");
             ShowSelected.IsChecked = App.Database.AnySelection(wts);
-            //detail.Refresh(showAll, wts);
         }
         protected async void onResetRating(object sender, EventArgs e)
         {
             App.Database.ResetRating();
 			await DisplayAlert("Confirmation", "Rating has been droped", "OK");
-            //detail.Refresh(showAll, wts);
         }
-        protected void OnChecking(object sender, EventArgs e)
-		{
-			showAll = !(sender as CheckBox)!.IsChecked;
-			//detail.Refresh(showAll, wts);
-		}
 
 		async Task<FileResult> PickAndShow(PickOptions options)
 		{
@@ -124,7 +118,7 @@ namespace IndDictionary
 		}
 		protected async void onPostSync(object sender, EventArgs e)
 		{
-            App.Database.LastGetUpdate = Preferences.Get($"LastPostUpdateTime{App.Database.BDID}", DateTime.MinValue);
+            App.Database.LastPostUpdate = Preferences.Get($"LastPostUpdateTime{App.Database.BDID}", DateTime.MinValue);
             httpResponce ps=await App.PostAsync();
 			if (ps.success)
             {
@@ -209,7 +203,7 @@ namespace IndDictionary
 		protected async void onDates(object sender, EventArgs e)
 		{
             ObservableCollection<DateOrTopicClassAux> conteiner = new ObservableCollection<DateOrTopicClassAux>();
-			IEnumerable<dict> tempcont = App.Database.showTopicsDates<dict>(showAll);
+			IEnumerable<dict> tempcont = App.Database.showTopicsDates<dict>();
 			foreach (dict t in tempcont)
 			{
 				conteiner.Add(new DateOrTopicClassAux { DaOrTo = t.DateRec, Spoted = false });
@@ -221,7 +215,7 @@ namespace IndDictionary
 		protected async void onTopics(object sender, EventArgs e)
 		{
             ObservableCollection<DateOrTopicClassAux> conteiner = new ObservableCollection<DateOrTopicClassAux>();
-			IEnumerable<topic> tempcont = App.Database.showTopicsDates<topic>(showAll);
+			IEnumerable<topic> tempcont = App.Database.showTopicsDates<topic>();
 			foreach (topic t in tempcont)
 			{
 				conteiner.Add(new DateOrTopicClassAux { DaOrTo = t.Name, Spoted = false });

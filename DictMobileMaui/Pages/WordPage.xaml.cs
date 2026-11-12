@@ -19,7 +19,7 @@ namespace IndDictionary
 		FullInform fullinform;
 		//ListTopicsViewModel lt;
         //bool earlyopen = false; //shows whether page has already opened
-        bool showall = true;
+        //bool showall = true;
 		bool _showSecondField = false;
 		public bool showSecondField { get => _showSecondField;
             set
@@ -137,9 +137,8 @@ namespace IndDictionary
             string visualState = DeviceDisplay.MainDisplayInfo.Orientation == DisplayOrientation.Landscape ? "Landscape" : "Portrait";
             VisualStateManager.GoToState(MainStack, visualState);
         }
-        public void PassParams(bool _showAll, WhatToShow _wts)
+        public void PassParams(WhatToShow _wts)
 		{
-			showall=_showAll;
 			wts=_wts;
 			//ListTable.ItemsSource = App.Database.showTableDict(_showAll, _wts);
 		}
@@ -195,7 +194,7 @@ namespace IndDictionary
         protected async override void OnAppearing()
         { 
 			base.OnAppearing();
-			wvm = new(showall, wts, side);
+			wvm = new(((App)Microsoft.Maui.Controls.Application.Current).ShowAll, wts, side);
 			if (searchBar.Text!=null)
 				await wvm.Search(searchBar.Text);
 			else

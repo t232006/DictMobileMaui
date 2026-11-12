@@ -34,6 +34,16 @@ namespace IndDictionary
         static baseManipulation database;
         private static ListTopicsViewModel topicsViewModel;
         private static WordsViewModel wordsViewModel;
+        public static readonly BindableProperty ShowAllProperty =
+            BindableProperty.Create(nameof(ShowAll),
+                typeof(bool),
+                typeof(App), true);
+
+        public bool ShowAll
+        {
+            get => (bool)GetValue(ShowAllProperty);
+            set => SetValue(ShowAllProperty, value);
+        }
 
         public static ListTopicsViewModel TopicsViewModel
         {
