@@ -146,7 +146,7 @@ namespace IndDictionary
 		private int insert_update(dict item, dict oldItem) //soft
 		{
             int id = -1;
-            item.Phrase = IsItPhrase.isItPhrase(item.Word) && IsItPhrase.isItPhrase(item.Translation);
+            //item.Phrase = IsItPhrase.isItPhrase(item.Word) && IsItPhrase.isItPhrase(item.Translation);
 			if (item.id != 0)
 			{
 				oldItem.IsDeleted = true;
@@ -354,16 +354,32 @@ namespace IndDictionary
 			string request;
 			if (typeof(T).Equals(typeof(dict)))
 			{
-				request = "select distinct DateRec from Dict where isDeleted=false";
+				request = "select distinct DateRec, count(DateRec) as Amount from Dict where isDeleted=false group by DateRec";
 				if (((App)Application.Current).ShowAll == false) request += " and Usersel=true ";
 				return (IEnumerable<T>)database.Query<dict>(request).OrderByDescending(t => DateTime.Parse(t.DateRec));
 			}
 			else
 			{
-				request = "SELECT DISTINCT Name FROM Topic left JOIN Dict ON Topic.ID=Dict.Topic where topic.isDeleted=false";
+				request = "SELECT DISTINCT Name, count(Name) as Amount FROM Topic left JOIN Dict ON Topic.ID=Dict.Topic where topic.isDeleted=false group by name";
 				if (((App)Application.Current).ShowAll == false) request += " and Usersel=true";
 				return (IEnumerable<T>)database.Query<topic>(request).OrderByDescending(t => t.id);
 			}
+		}
+		public IEnumerable<DateOrTopicClassAux> showTopicsDates(bool dates)
+		{
+			string request;
+			if (dates)
+			{
+                request = "select distinct DateRec as DaOrTo, count(DateRec) as Amount from Dict where isDeleted=false group by DateRec";
+                if (((App)Application.Current).ShowAll == false) request += " and Usersel=true ";
+                return database.Query<DateOrTopicClassAux>(request).OrderByDescending(t => DateTime.Parse(t.DaOrTo));
+			}
+			else
+			{
+                request = "SELECT DISTINCT Name as DaOrTo, count(Name) as Amount FROM Topic left JOIN Dict ON Topic.ID=Dict.Topic where topic.isDeleted=false group by name";
+                if (((App)Application.Current).ShowAll == false) request += " and Usersel=true";
+                return database.Query<DateOrTopicClassAux>(request).OrderByDescending(t => t.DaOrTo);
+            }
 		}
 		public bool AnySelection(WhatToShow wts)
 		{

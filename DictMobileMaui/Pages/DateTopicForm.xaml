@@ -23,10 +23,17 @@
     <ContentPage.Content>
         <StackLayout>
             
-            <ListView x:Name="DataList" RowHeight="40" Margin="10" SeparatorColor="Red" ItemTapped="onSelect" ItemsSource="{Binding}">
+            <ListView x:Name="DataList" RowHeight="40" Margin="10" SeparatorColor="Red" ItemTapped="onSelect">
                 <ListView.ItemTemplate>
                     <DataTemplate>
-                        <SwitchCell Text="{Binding DaOrTo}" On="{Binding Spoted, Mode=TwoWay}"/>
+                        <ViewCell>
+                            <Grid ColumnDefinitions="7*, *, 2*" Padding="10,0,0,5">
+                                <!--SwitchCell Text="{Binding DaOrTo}" On="{Binding Spoted, Mode=TwoWay}"/-->
+                                <Label Grid.Column="0" Text="{Binding DaOrTo}" VerticalTextAlignment="Center" FontSize="16" FontAttributes="Bold"/>
+                                <Label Grid.Column="1" Text="{Binding Amount}" VerticalTextAlignment="Center" FontSize="Body" FontAttributes="Italic"/>
+                                <Switch Grid.Column="2" IsToggled="{Binding Spoted, Mode=TwoWay}"/>
+                            </Grid>
+                        </ViewCell>
                     </DataTemplate>
                 </ListView.ItemTemplate>
             </ListView>

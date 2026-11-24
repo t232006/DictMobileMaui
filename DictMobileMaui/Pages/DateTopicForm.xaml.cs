@@ -1,5 +1,4 @@
 ﻿using DictMobile.models;
-using IndDictionary.addition;
 using System.Collections.ObjectModel;
 
 namespace IndDictionary
@@ -50,16 +49,19 @@ namespace IndDictionary
 			asc = !asc;
             DataList.ItemsSource = _PassedList;
 		}
-        public void onDeletePress(object sender, EventArgs e)
+        public async void onDeletePress(object sender, EventArgs e)
         {
 			//wts(PassedList);
 			var s = DataList.SelectedItem as DateOrTopicClassAux;
+			
 			if (s != null)
 			{
-                App.Database.deleteRecT(s.DaOrTo);
-				PassedList.Remove(s);
-            }
-            
+				if (await DisplayAlert("Delete confirmation", $"Confirm to delete {s.DaOrTo} topic", "Affirm", "Cancel"))
+				{
+					App.Database.deleteRecT(s.DaOrTo);
+					PassedList.Remove(s);
+				}
+			}     
         }
 		public async void onAddPress(object sender, EventArgs e)
 		{

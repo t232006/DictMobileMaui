@@ -1,13 +1,11 @@
-﻿using System;
-using System.Collections.Generic;
-using System.ComponentModel;
-using System.Text;
+﻿using System.ComponentModel;
 
-namespace IndDictionary.addition
+namespace DictMobile.models
 {
 	public class DateOrTopicClassAux :INotifyPropertyChanged
     {
 		string daorto;
+		int amount;
 		bool spoted;
 
 		public string DaOrTo
@@ -18,6 +16,16 @@ namespace IndDictionary.addition
 				daorto = value;
 				OnPropertyChanged("DaOrTo");
 			}
+		}
+		public int Amount
+		{
+			get { return amount; }
+			set
+			{
+                amount = value;
+                OnPropertyChanged("DaOrTo");
+            }
+
 		}
 		public bool Spoted
 		{

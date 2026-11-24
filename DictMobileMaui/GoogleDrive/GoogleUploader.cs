@@ -76,6 +76,7 @@ namespace GoogleDriveManipulation
             if (string.IsNullOrEmpty(ext)) return "application/octet-stream";
             switch (ext.ToLowerInvariant())
             {
+                case ".db": return "application/vnd.sqlite3";
                 case ".csv": return "text/csv";
                 case ".txt": return "text/plain";
                 case ".pdf": return "application/pdf";

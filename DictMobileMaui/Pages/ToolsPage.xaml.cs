@@ -137,7 +137,7 @@ namespace IndDictionary
 				//App.Database.LastGetUpdate = DateTime.Now;
 				//Preferences.Set("LastGetUpdateTime", DateTime.Now);
 				if ((hr.topicCount != null) || (hr.dictCount != 0))
-					await DisplayAlert("Receiving", $"Topics received: {hr.topicCount};\nRecords reveived: {hr.dictCount}", "OK");
+					await DisplayAlert("Receiving", $"Topics received: {hr.topicCount};\nRecords received: {hr.dictCount}", "OK");
             }
         }
 		protected async void SaveToCloud(object sender, EventArgs e)
@@ -200,27 +200,26 @@ namespace IndDictionary
 		{
 			await Navigation.PushAsync(new FilesList());
 		}
-		protected async void onDates(object sender, EventArgs e)
+		private ObservableCollection<DateOrTopicClassAux> Container(bool Dates)
 		{
-            ObservableCollection<DateOrTopicClassAux> conteiner = new ObservableCollection<DateOrTopicClassAux>();
-			IEnumerable<dict> tempcont = App.Database.showTopicsDates<dict>();
-			foreach (dict t in tempcont)
-			{
-				conteiner.Add(new DateOrTopicClassAux { DaOrTo = t.DateRec, Spoted = false });
-			}
-			DateTopicForm dateForm = new DateTopicForm(conteiner, WhatToSelect.dates);
+            ObservableCollection<DateOrTopicClassAux> container = new ObservableCollection<DateOrTopicClassAux>();
+            //IEnumerable<dict> tempcont = App.Database.showTopicsDates<dict>();
+            IEnumerable<DateOrTopicClassAux> tempcont = App.Database.showTopicsDates(Dates);
+            foreach (DateOrTopicClassAux t in tempcont)
+            {
+                container.Add(new DateOrTopicClassAux { DaOrTo = t.DaOrTo, Spoted = false, Amount = t.Amount });
+            }
+			return container;
+        }
+		protected async void onDates(object sender, EventArgs e)
+		{   
+			DateTopicForm dateForm = new DateTopicForm(Container(true), WhatToSelect.dates);
 			await Navigation.PushAsync(dateForm);
 		}
 
 		protected async void onTopics(object sender, EventArgs e)
 		{
-            ObservableCollection<DateOrTopicClassAux> conteiner = new ObservableCollection<DateOrTopicClassAux>();
-			IEnumerable<topic> tempcont = App.Database.showTopicsDates<topic>();
-			foreach (topic t in tempcont)
-			{
-				conteiner.Add(new DateOrTopicClassAux { DaOrTo = t.Name, Spoted = false });
-			}
-			DateTopicForm topicForm = new DateTopicForm(conteiner, WhatToSelect.topics);
+			DateTopicForm topicForm = new DateTopicForm(Container(false), WhatToSelect.topics);
 			await Navigation.PushAsync(topicForm);
 		}
 		
