@@ -77,8 +77,6 @@ public partial class GatherWord : BaseGamePage
     }
 	private void PrintText(object Sender, LetterTappedEventArgs e)
 	{
-
-
         string s = EnterSpace.Text ?? "";
 		if (e.Selected)
 		{
@@ -118,34 +116,31 @@ public partial class GatherWord : BaseGamePage
         manualInput = true;
         TextColor();
     }
-    private void adjastBorder(out byte rowcount, out int paddingSize)
+    private int adjastPadding()
     {
+        bool isPortrait = DeviceDisplay.MainDisplayInfo.Orientation
+                  == DisplayOrientation.Portrait;
         double height = DeviceDisplay.MainDisplayInfo.Height;
+        int paddingSize;
+        paddingSize = height < 800 ? 8 : 10;
         int unitsamount = theWord.Phrase ?
             theWord.Translation.Split(new[] { ' ', '\t', '\n', '\r' }, StringSplitOptions.RemoveEmptyEntries).Length
             :theWord.Translation.Length;
-        paddingSize = height < 800 ? 8 : 10; 
-        if (theWord.Phrase)
-        {
-            if (unitsamount>21) { rowcount = (byte)(unitsamount / 7); paddingSize=3; }
-            else { rowcount = 3; }
-        } else
-        {
-            if (unitsamount>45) { rowcount = (byte)(unitsamount / 15); paddingSize = 3; }
-            else { rowcount = 3; }
-        }
-    }
-    private void ConfigureWorkingArea()
-    {
-        WorkingArea.Clear();
-        WorkingArea.RowDefinitions.Clear();
-        WorkingArea.ColumnDefinitions.Clear();
-        
-        bool isPortrait = DeviceDisplay.MainDisplayInfo.Orientation
-                  == DisplayOrientation.Portrait;
 
-        byte _rowcount; int _paddingSize;
-        adjastBorder(out _rowcount, out _paddingSize);
+        void definitor(int count)
+        {
+            columns = count; rows = 3; 
+            if (unitsamount > 21)
+            {
+                rows = (byte)(unitsamount / count);
+                paddingSize = 3;
+            }
+            else
+            if (unitsamount < count)
+            {
+                columns = unitsamount;
+            }
+        }
         if (isPortrait)
         {
             if (theWord.Phrase)
@@ -154,20 +149,31 @@ public partial class GatherWord : BaseGamePage
             }
             else
             {
-                columns = 9; rows = 5;
+                //columns = 9; rows = 5;
+                definitor(9);
             }
         }
         else
         {
             if (theWord.Phrase)
-            {
-                columns = 7; rows = _rowcount;
-            }
+                definitor(7);
             else
-            {
-                columns = 15; rows = _rowcount;
-            }
+                definitor(15);
         }
+        return paddingSize;
+    }
+    private void ConfigureWorkingArea()
+    {
+        WorkingArea.Clear();
+        WorkingArea.RowDefinitions.Clear();
+        WorkingArea.ColumnDefinitions.Clear();
+        WorkingArea.Padding = new Thickness(25, 0, 20, 0);
+        
+        
+
+        int _paddingSize;
+        _paddingSize = adjastPadding();
+        
 
         for (int i = 0; i < columns; i++)
             WorkingArea.ColumnDefinitions.Add(
@@ -256,7 +262,7 @@ public partial class GatherWord : BaseGamePage
 
         WordSpace = new Label
         {
-            FontSize = Device.GetNamedSize(NamedSize.Medium, typeof(Label)),
+            FontSize = 20,
             HorizontalOptions = LayoutOptions.Center,
             HorizontalTextAlignment = TextAlignment.Center
         };
@@ -264,6 +270,7 @@ public partial class GatherWord : BaseGamePage
         EnterSpace = new Editor
         {
             BackgroundColor = Colors.LightYellow,
+            FontSize = 20,
             Margin = isPortrait? new Thickness(25,30,25,30):new Thickness(25,15,25,15),
             AutoSize = EditorAutoSizeOption.TextChanges,
             HorizontalOptions = LayoutOptions.Fill
@@ -304,6 +311,7 @@ public partial class GatherWord : BaseGamePage
         MainThread.BeginInvokeOnMainThread(() =>
         {
             ConfigureMainArea();
+            Init();
             ConfigureWorkingArea();
         });
     }
