@@ -3,6 +3,7 @@
 using DictMobile.models;
 using DictMobile.ViewModels;
 using DictMobileMaui.Auxilary;
+using IndDictionary.Converters;
 using Microsoft.Maui.Layouts;
 using System.Collections.ObjectModel;
 using static System.Net.Mime.MediaTypeNames;
@@ -17,9 +18,6 @@ namespace IndDictionary
 		bool side;
 		bool ignoreToggle = false;
 		FullInform fullinform;
-		//ListTopicsViewModel lt;
-        //bool earlyopen = false; //shows whether page has already opened
-        //bool showall = true;
 		bool _showSecondField = false;
 		public bool showSecondField { get => _showSecondField;
             set
@@ -37,18 +35,32 @@ namespace IndDictionary
         CancellationTokenSource _cts;
         ObservableCollection<dict> items;
 		WordsViewModel wvm ;
+		Grid cellLayout;
 		protected void OnShowTranslation(object? Sender, EventArgs e)
 		{
 			showSecondField = !showSecondField;
 			showSecond.Text=showSecondField?"W-T":"W";
-			
 		}
 		public WordPage(bool _side)
 		{
-			InitializeComponent();
+            var mainCol = new ColumnDefinition();
+            mainCol.SetBinding(ColumnDefinition.WidthProperty, new Binding(nameof(showSecondField), source: this,
+                converter: new ShowToWidthConverter
+                {
+                    WhenShown = new GridLength(1, GridUnitType.Star),
+                    WhenHidden = new GridLength(1.5, GridUnitType.Star)
+                }));
+
+            var secondCol = new ColumnDefinition();
+            secondCol.SetBinding(ColumnDefinition.WidthProperty, new Binding(nameof(showSecondField), source: this,
+                converter: new ShowToWidthConverter
+                {
+                    WhenShown = new GridLength(0.5, GridUnitType.Star),
+                    WhenHidden = new GridLength(0)
+                }));
+            InitializeComponent();
 			side = _side;
             fullinform = new FullInform(false);
-            //lt = new ListTopicsViewModel();
             ListTable = new ListView
 			{
 				//ItemsSource = Data(_side),
@@ -61,11 +73,10 @@ namespace IndDictionary
 						Padding = 10
 					};
 					Binding bindVisible = new Binding(path: nameof(showSecondField), source: this);
-					//Binding bindLabelSource = new Binding(path: ".");
-					//MultiBinding mult = new mu
 					Label SecondField = new Label
 					{
-						FontSize = 16,
+                        LineBreakMode = LineBreakMode.TailTruncation,
+                        FontSize = 16,
 						Padding = 10,
 					};
 
@@ -98,19 +109,19 @@ namespace IndDictionary
                     };
 					//indicators.Children.Add(indicators);
 					//indicators.Children.Add(relevationIndicatior);
-					 
-                    var cellLayout = new Grid
-                    {
-                        ColumnDefinitions =
+
+					cellLayout = new Grid
+					{
+						ColumnDefinitions =
 						{
-							new ColumnDefinition { Width = GridLength.Star },   // Main
-							new ColumnDefinition { Width = new GridLength(0.5, GridUnitType.Star) },   // Second
+							mainCol,
+							secondCol,
 							new ColumnDefinition { Width = new GridLength(0.1, GridUnitType.Star) },   // Switch
 							new ColumnDefinition { Width = new GridLength(0.2, GridUnitType.Star) },   // Indicators
 							new ColumnDefinition { Width = GridLength.Auto },   // Edge
 
                         }
-                    };
+					};
                     cellLayout.Add(MainField, 0, 0);
                     cellLayout.Add(SecondField, 1, 0);
                     cellLayout.Add(extswitch, 2, 0);

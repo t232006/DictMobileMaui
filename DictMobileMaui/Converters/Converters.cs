@@ -84,4 +84,16 @@ namespace IndDictionary.Converters
 			throw new NotImplementedException();
 		}
 	}
+
+    public class ShowToWidthConverter : IValueConverter
+    {
+        public GridLength WhenShown { get; set; }
+        public GridLength WhenHidden { get; set; }
+
+        public object Convert(object? value, Type targetType, object? parameter, System.Globalization.CultureInfo culture)
+            => (value is true) ? WhenShown : WhenHidden;
+
+        public object ConvertBack(object? value, Type targetType, object? parameter, System.Globalization.CultureInfo culture)
+            => throw new NotSupportedException();
+    }
 }
