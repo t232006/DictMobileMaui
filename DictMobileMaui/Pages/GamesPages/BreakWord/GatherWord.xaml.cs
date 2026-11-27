@@ -189,17 +189,18 @@ public partial class GatherWord : BaseGamePage
                 int index = i * columns + j;
                 LetterBorder border;
                 //bool small = false;
+                string TextStyle = _paddingSize > 8 ? "var6TextLarge" : "var6Text";
                 if (theWord.Phrase)
                 {
                     if (index >= bw.Words.Length) break;
 
-                    border = new(bw.Words[index], _paddingSize,"var6","var6Text");
+                    border = new(bw.Words[index], _paddingSize,"var6",TextStyle);
                     border.LetterTapped += PrintText;
                 }
                 else
                 {
                     if (index >= bw.Letters.Length) break;
-                    border = new(bw.Letters[index], _paddingSize, "var6", "var6Text");
+                    border = new(bw.Letters[index], _paddingSize, "var6", TextStyle);
                     border.LetterTapped += PrintLetter;
                 }
 

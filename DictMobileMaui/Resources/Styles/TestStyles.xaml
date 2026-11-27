@@ -150,6 +150,9 @@
         <Setter Property="HorizontalOptions" Value="Center"/>
         <Setter Property="VerticalOptions" Value="Center" />
     </Style>
+    <Style x:Key="var6TextLarge" TargetType="Label" BasedOn="{StaticResource var6Text}">
+        <Setter Property="FontSize" Value="20"/>
+    </Style>
     <Style x:Key="var6Selected" TargetType="Border">
         <!--Setter Property="Stroke" Value="#2A7F7A"/--> 
         <Setter Property="Stroke" Value="#37474F"/>
