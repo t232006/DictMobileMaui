@@ -1,15 +1,9 @@
 ﻿using SQLite;
 using IndDictionary.addition;
-using DictMobile.addition;
 using System.Collections.ObjectModel;
-using System.Collections;
-using System.Text.Json;
 using DictMobile.models;
-using DictMobile.httpMethods;
 using System.Diagnostics;
 using System.ComponentModel;
-//using Android.Net.Wifi.Aware;
-//using Android.OS;
 
 namespace IndDictionary
 {
@@ -20,7 +14,6 @@ namespace IndDictionary
 		private uint? FBDID;
 		//private bool showAll;
 		private WhatToShow wts;
-		private DateTime _LastGetUpdate;
 		private DateTime _LastPostUpdate;
 
 		private double _progress;
@@ -48,9 +41,18 @@ namespace IndDictionary
 				typeof(double),
 				typeof(baseManipulation), 0.0);
 
-		public DateTime LastGetUpdate { set => _LastGetUpdate = value; get => _LastGetUpdate; }
         public DateTime LastPostUpdate { set => _LastPostUpdate = value; get => _LastPostUpdate; }
         public uint? BDID { get => FBDID; }
+
+		public DateTime LastGetUpdate 
+		{
+			get
+			{
+				DateTime last1 = DateTime.Parse(itemsD.Max(mt => mt.Modification_Time)!);
+                DateTime last2 = DateTime.Parse(itemsT.Max(mt => mt.Modification_Time)!);
+				return (last1 > last2) ? last1 : last2;
+            }
+		}
 
 		SQLiteConnection database;
 		public bool toReboot = false;
@@ -71,9 +73,6 @@ namespace IndDictionary
 
 			if (itemsD.Any())
 			{
-                DateTime last1 = DateTime.Parse(itemsD.Max(mt => mt.Modification_Time)!);
-                DateTime last2 = DateTime.Parse(itemsT.Max(mt => mt.Modification_Time)!);
-                LastGetUpdate = (last1 > last2) ? last1 : last2;
                 LastPostUpdate = LastGetUpdate;
                 FBDID = itemsD.Select(d => d.DBID).First();
 			}
@@ -229,7 +228,8 @@ namespace IndDictionary
 			}
 			else
 			{
-				topic? t = database.Table<topic>().FirstOrDefault(r => r.Name == item.Name && r.IsDeleted == true);
+                result = database.Insert(item);
+                /*topic? t = database.Table<topic>().FirstOrDefault(r => r.Name == item.Name && r.IsDeleted == true);
 				if (t != null)
 				{
 					t.IsDeleted = false;
@@ -242,9 +242,9 @@ namespace IndDictionary
 					item.IsDeleted = false;
 					result = database.Insert(item);
                     Debug.WriteLine("---saveRecT---> Topic '{0}' inserted", item.Name);
-                }
-				
-			}
+                }*/
+
+            }
 			itemsT = database.Table<topic>().Where(d => d.IsDeleted == false).ToList();
 			return result;
 		}
@@ -323,11 +323,24 @@ namespace IndDictionary
 		public void doSelectedToTopic(string Topic)
 		{
 			string curTime = datesCorrection.toCorrectDate(DateTime.Now.ToString());
-            string request = $"update dict set topic = (select distinct id from topic where name='{Topic}')," +
-										     $"Modification_Time='{curTime}'" +
-				$" where usersel=true and isDeleted=false";
-			database.Query<dict>(request);
-		}
+
+            database.RunInTransaction(() =>
+            {
+                database.Execute("update dict set usersel=false where isDeleted=true");
+
+                database.Execute(
+                    "insert into dict (Word, Translation, Topic, DateRec, Score, Usersel, Phrase, Relevation, Spot, isDeleted, Modification_Time, DBID) " +
+                    "select Word, Translation, (select distinct id from topic where name=?), DateRec, Score, false, Phrase, Relevation, Spot, false, ?, DBID " +
+                    "from dict where usersel=true",
+                    Topic, curTime);
+
+                database.Execute(
+                    "update dict set isDeleted=true, modification_time=? where usersel=true",
+                    curTime);
+
+                database.Execute("update dict set usersel=false where isDeleted=true");
+            });
+        }
 
 		public IEnumerable<dict> getSelected()
 		{
@@ -370,14 +383,16 @@ namespace IndDictionary
 			string request;
 			if (dates)
 			{
-                request = "select distinct DateRec as DaOrTo, count(DateRec) as Amount from Dict where isDeleted=false group by DateRec";
+                request = "select distinct DateRec as DaOrTo, count(DateRec) as Amount from Dict where isDeleted=false";
                 if (((App)Application.Current).ShowAll == false) request += " and Usersel=true ";
+				request += "group by DateRec";
                 return database.Query<DateOrTopicClassAux>(request).OrderByDescending(t => DateTime.Parse(t.DaOrTo));
 			}
 			else
 			{
-                request = "SELECT DISTINCT Name as DaOrTo, count(Name) as Amount FROM Topic left JOIN Dict ON Topic.ID=Dict.Topic where topic.isDeleted=false group by name";
-                if (((App)Application.Current).ShowAll == false) request += " and Usersel=true";
+                request = "SELECT DISTINCT Name as DaOrTo, count(Name) as Amount FROM Topic left JOIN Dict ON Topic.ID=Dict.Topic where topic.isDeleted=false ";
+                if (((App)Application.Current).ShowAll == false) request += " and Usersel=true ";
+                request += "group by Name";
                 return database.Query<DateOrTopicClassAux>(request).OrderByDescending(t => t.DaOrTo);
             }
 		}

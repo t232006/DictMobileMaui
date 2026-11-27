@@ -34,6 +34,15 @@ namespace IndDictionary
         static baseManipulation database;
         private static ListTopicsViewModel topicsViewModel;
         private static WordsViewModel wordsViewModel;
+        public static readonly BindableProperty StartSynchrProperty =
+            BindableProperty.Create(nameof(StartSynchr),
+                typeof(bool),
+                typeof(App), true);
+        public bool StartSynchr
+        {
+            get => (bool)GetValue(StartSynchrProperty);
+            set => SetValue(StartSynchrProperty, value);
+        }
         public static readonly BindableProperty ShowAllProperty =
             BindableProperty.Create(nameof(ShowAll),
                 typeof(bool),
@@ -98,6 +107,8 @@ namespace IndDictionary
 
             string baseInfo = $"{database.getInfo(1)}.{database.getInfo(2)}";
             Preferences.Set(databasename, baseInfo);
+            //database.LastGetUpdate = database.LastRecordTimeForUpdate; //I dont know is it appropriate do it here or in the property directly
+            //Preferences.Set($"LastGetUpdateTime{database.BDID}", database.LastRecordTimeForUpdate);
 
         }
         public static baseManipulation Database
@@ -183,8 +194,6 @@ namespace IndDictionary
                 }
                 return result;
             }
-            database.LastGetUpdate = DateTime.Now;
-            Preferences.Set($"LastGetUpdateTime{database.BDID}", DateTime.Now );
             result.success = true;
             return result;
         }
@@ -198,10 +207,7 @@ namespace IndDictionary
         {
             InitializeComponent();
             SetDatabasename();
-
-            //Preferences.Default.Remove("LastGetUpdateTime2");
-            Database.LastGetUpdate = Preferences.Get($"LastGetUpdateTime{database.BDID}", DateTime.MinValue);
-            Database.LastPostUpdate = Preferences.Get($"LastPostUpdateTime{database.BDID}", DateTime.MinValue);
+            Database.LastPostUpdate = Preferences.Get($"LastPostUpdateTime{database.BDID}", DateTime.Now);
             //Database.LastGetUpdate = DateTime.Parse("2026-09-04 15:10:48");
             //httpMet = new HttpMethods();
 
@@ -214,19 +220,23 @@ namespace IndDictionary
 
         protected override async void OnStart()
         {
-            try
+            StartSynchr = Preferences.Get("DoSynchronization", true);
+            if (StartSynchr)
             {
-                await StartResume();          // ждём завершения синхронизации
-            }
-            catch (Exception ex)
-            {
-                Debug.WriteLine($"StartResume error: {ex}");
-            }
-            finally
-            {
-                // Только после синхронизации показываем основную страницу
-                MainPage = new Flyout_Page();
-            }
+                try
+                {
+                    await StartResume();          // ждём завершения синхронизации
+                }
+                catch (Exception ex)
+                {
+                    Debug.WriteLine($"StartResume error: {ex}");
+                }
+                finally
+                {
+                    // Только после синхронизации показываем основную страницу
+                    MainPage = new Flyout_Page();
+                }
+            } else MainPage = new Flyout_Page();
         }
         protected override void OnSleep()
         {

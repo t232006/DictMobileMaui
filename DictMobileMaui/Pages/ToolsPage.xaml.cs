@@ -116,9 +116,13 @@ namespace IndDictionary
 			return result!;
 
 		}
+		protected void onStartSynchr(object sender, CheckedChangedEventArgs e)
+		{
+			Preferences.Set("DoSynchronization", DoSynchronization.IsChecked);
+		}
 		protected async void onPostSync(object sender, EventArgs e)
 		{
-            App.Database.LastPostUpdate = Preferences.Get($"LastPostUpdateTime{App.Database.BDID}", DateTime.MinValue);
+            App.Database.LastPostUpdate = Preferences.Get($"LastPostUpdateTime{App.Database.BDID}", DateTime.Now);
             httpResponce ps=await App.PostAsync();
 			if (ps.success)
             {
@@ -130,12 +134,9 @@ namespace IndDictionary
 		protected async void onGetSync(object sender, EventArgs e)
 		{
 			httpResponce hr;
-            App.Database.LastGetUpdate = Preferences.Get($"LastGetUpdateTime{App.Database.BDID}", DateTime.MinValue);
             hr = await App.GetAsync();
 			if (hr.success)
             {
-				//App.Database.LastGetUpdate = DateTime.Now;
-				//Preferences.Set("LastGetUpdateTime", DateTime.Now);
 				if ((hr.topicCount != null) || (hr.dictCount != 0))
 					await DisplayAlert("Receiving", $"Topics received: {hr.topicCount};\nRecords received: {hr.dictCount}", "OK");
             }
@@ -191,8 +192,9 @@ namespace IndDictionary
 				}),
 				PickerTitle = "Please, select database file"
 			};
-			await PickAndShow(options);
-			await DisplayAlert("Success!", "Dictionary has been copied from cloud", "OK");
+			var result = await PickAndShow(options);
+			if (result!=null)
+				await DisplayAlert("Success!", "Dictionary has been copied from cloud", "OK");
 			OnAppearing();
 
 		}

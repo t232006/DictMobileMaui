@@ -51,17 +51,17 @@
                 </VisualStateGroup>
             </VisualStateManager.VisualStateGroups>
             <StackLayout x:Name="SelectSpace">
-                <StackLayout>
-                    <StackLayout Orientation="Vertical"   
-                                 Spacing="0">
-                        <Label Text="Show" />
+                <!--StackLayout-->
+                    <!--StackLayout Orientation="Vertical"   
+                                 Spacing="0"-->
+                        <!--Label Text="Show" /-->
                         <StackLayout Orientation="Horizontal" x:Name="RadioGroup" Spacing="10">
                             <RadioButton Content="Phrases" Style="{StaticResource LabelStyle}" CheckedChanged="OnPhrases" />
                             <RadioButton Content="Words" Style="{StaticResource LabelStyle}" CheckedChanged="OnWords" />
                             <RadioButton Content="All together" Style="{StaticResource LabelStyle}" IsChecked="True" CheckedChanged="OnAll"/>
                         </StackLayout>
-                    </StackLayout>
-                </StackLayout>
+                    <!--/StackLayout-->
+                <!--/StackLayout-->
                 <StackLayout Orientation="Vertical">
                     <StackLayout Orientation="Horizontal">
                         <Label Text="Select"/>
@@ -115,21 +115,32 @@
                 </FlexLayout>
                 
             </StackLayout >
-            <HorizontalStackLayout>
-                
-                <Button Text="+New dictionary" 
-                        WidthRequest="140" HeightRequest="35"
-                        BackgroundColor="Thistle" 
-                        Margin="10,0,0,0" 
-                        HorizontalOptions="Start" 
-                        Pressed="onNewDict"/>
-                <VerticalStackLayout x:Name="BaseInfo" Spacing="0">
-                    <Label x:Name="SelectCountLabel" Margin="10,0,0,0" IsVisible="{Binding Source={x:Reference ShowSelected}, Path=IsChecked}"/>
-                    <Label x:Name="CountLabel" Margin="10,0,0,0" IsVisible="{Binding Source={x:Reference ShowSelected}, Path=IsChecked,
-                                                                                Converter={StaticResource boolConverter}}"/>
-                    <Label x:Name="DateLabel" Margin="10,0,0,0"/>
-                </VerticalStackLayout>
-            </HorizontalStackLayout>
+            <VerticalStackLayout>
+                <HorizontalStackLayout>
+                    <Button Text="+New dictionary" 
+                                        WidthRequest="140" HeightRequest="35"
+                                        BackgroundColor="Thistle" 
+                                        Margin="10,0,0,0" 
+                                        HorizontalOptions="Start" 
+                                        Pressed="onNewDict"/>
+                    <VerticalStackLayout x:Name="BaseInfo" Spacing="0">
+                        <Label x:Name="SelectCountLabel" Margin="10,0,0,0" IsVisible="{Binding Source={x:Reference ShowSelected}, Path=IsChecked}"/>
+                        <Label x:Name="CountLabel" Margin="10,0,0,0" IsVisible="{Binding Source={x:Reference ShowSelected}, Path=IsChecked,
+                                                                                                Converter={StaticResource boolConverter}}"/>
+                        <Label x:Name="DateLabel" Margin="10,0,0,0"/>
+                    </VerticalStackLayout>
+                </HorizontalStackLayout>
+                <HorizontalStackLayout>
+                    <CheckBox x:Name="DoSynchronization"
+                                            Color="Magenta"
+                                            IsChecked="{Binding Source={x:Static Application.Current}, Path=StartSynchr, Mode=OneWay}"
+                                            CheckedChanged="onStartSynchr"
+                                            Margin="10,0,0,0"/>
+
+                    <Label Text="Synchronization upon start"/>
+                </HorizontalStackLayout>
+            </VerticalStackLayout>
+
         </StackLayout>
         <StackLayout Grid.Row="1"  x:Name="forNavButtons" VerticalOptions="EndAndExpand"/>
     </Grid>
