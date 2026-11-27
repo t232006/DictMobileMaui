@@ -19,13 +19,13 @@ namespace IndDictionary
                     ? (Color)Application.Current.Resources["BackgroundDark"]
                     : (Color)Application.Current.Resources["BackgroundLight"]
         };
-        FlexLayout fl1 = new FlexLayout { Direction = FlexDirection.Column };
-        FlexLayout fl2 = new FlexLayout { Direction = FlexDirection.Column };
+        VerticalStackLayout fl1 = new();
+        VerticalStackLayout fl2 = new();
         void DrawNewPage()
         {
             accordance = new Accordance();
-            var newFl1 = new FlexLayout { Direction = FlexDirection.Column };
-            var newFl2 = new FlexLayout { Direction = FlexDirection.Column };
+            var newFl1 = new VerticalStackLayout();
+            var newFl2 = new VerticalStackLayout();
             FlexLayout.SetGrow(newFl1, 1);
             FlexLayout.SetGrow(newFl2, 1);
             for (byte i = 0; i < 6; i++)
@@ -51,7 +51,7 @@ namespace IndDictionary
         }
         protected void onSelected(object Sender, LetterTappedEventArgs e)
         {
-            var fl = (FlexLayout)(Sender as ShapeComponent)!.Parent;
+            var fl = (VerticalStackLayout)(Sender as ShapeComponent)!.Parent;
             foreach (var temp in fl.Children.OfType<ShapeComponent>())
             {
                 if (temp == Sender) continue;
@@ -103,7 +103,7 @@ namespace IndDictionary
 
             void RemoveSource(ShapeComponent source)
             {
-                if (source.Parent is FlexLayout parent)
+                if (source.Parent is VerticalStackLayout parent)
                 {
                     parent.Children.Remove(source);
                     //parent.InvalidateMeasure();
@@ -111,7 +111,7 @@ namespace IndDictionary
                 }
             }
 
-            void SearchRightAnswer(FlexLayout fl, string translation, ShapeComponent selectedTarget, ShapeComponent selectedSource)
+            void SearchRightAnswer(VerticalStackLayout fl, string translation, ShapeComponent selectedTarget, ShapeComponent selectedSource)
             {
                 foreach (var temp in fl.Children.OfType<ShapeComponent>())
                 {
