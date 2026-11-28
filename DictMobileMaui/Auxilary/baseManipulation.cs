@@ -1,9 +1,9 @@
-﻿using SQLite;
+﻿using DictMobile.models;
 using IndDictionary.addition;
+using SQLite;
 using System.Collections.ObjectModel;
-using DictMobile.models;
-using System.Diagnostics;
 using System.ComponentModel;
+using System.Diagnostics;
 
 namespace IndDictionary
 {
@@ -361,19 +361,24 @@ namespace IndDictionary
 				.ToList();
 		}
 		//------------forms list of dates or topics depending on T----------------------
+		[Obsolete]
 		public IEnumerable<T> showTopicsDates<T>() where T : new()
 		{
 			//showAll = _showAll;
 			string request;
 			if (typeof(T).Equals(typeof(dict)))
 			{
-				request = "select distinct DateRec, count(DateRec) as Amount from Dict where isDeleted=false group by DateRec";
+				request = "select distinct DateRec, count(DateRec) as Amount from Dict " +
+                    "where isDeleted=false and dict.isDeleted=false" +
+					"group by DateRec";
 				if (((App)Application.Current).ShowAll == false) request += " and Usersel=true ";
 				return (IEnumerable<T>)database.Query<dict>(request).OrderByDescending(t => DateTime.Parse(t.DateRec));
 			}
 			else
 			{
-				request = "SELECT DISTINCT Name, count(Name) as Amount FROM Topic left JOIN Dict ON Topic.ID=Dict.Topic where topic.isDeleted=false group by name";
+				request = "SELECT DISTINCT Name, count(Name) as Amount FROM Topic left JOIN Dict ON Topic.ID=Dict.Topic " +
+                    "where topic.isDeleted=false and dict.isDeleted=false" +
+					"group by name";
 				if (((App)Application.Current).ShowAll == false) request += " and Usersel=true";
 				return (IEnumerable<T>)database.Query<topic>(request).OrderByDescending(t => t.id);
 			}
@@ -385,14 +390,15 @@ namespace IndDictionary
 			{
                 request = "select distinct DateRec as DaOrTo, count(DateRec) as Amount from Dict where isDeleted=false";
                 if (((App)Application.Current).ShowAll == false) request += " and Usersel=true ";
-				request += "group by DateRec";
+				request += " group by DateRec";
                 return database.Query<DateOrTopicClassAux>(request).OrderByDescending(t => DateTime.Parse(t.DaOrTo));
 			}
 			else
 			{
-                request = "SELECT DISTINCT Name as DaOrTo, count(Name) as Amount FROM Topic left JOIN Dict ON Topic.ID=Dict.Topic where topic.isDeleted=false ";
+				request = "SELECT DISTINCT Name as DaOrTo, count(Name) as Amount FROM Topic left JOIN Dict ON Topic.ID = Dict.Topic " +
+					"where topic.isDeleted=false and dict.isDeleted=false";
                 if (((App)Application.Current).ShowAll == false) request += " and Usersel=true ";
-                request += "group by Name";
+                request += " group by Name";
                 return database.Query<DateOrTopicClassAux>(request).OrderByDescending(t => t.DaOrTo);
             }
 		}
