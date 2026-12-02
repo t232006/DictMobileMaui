@@ -114,11 +114,6 @@ namespace IndDictionary
 			EditBox.IsToggled = false;
 			if (TopicSpace.SelectedItem != null)
 			{
-				TempDict.Modification_Time = datesCorrection.toCorrectDate(DateTime.Now.ToString());
-				DateTime dt = DateTime.Now.AddMilliseconds(1000);
-				if (!blank)
-					OldDict.Modification_Time = datesCorrection.toCorrectDate(dt.ToString());
-                //TempDict.DateRec = datesCorrection.toCorrectDate(DateTime.Today.ToString());
                 ObservableCollection<dict> found = await App.Database.findRecordsAsync(TempDict.Word, f=>f.Word);
 				if (blank)
 				foreach (dict d in found)

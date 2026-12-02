@@ -220,7 +220,7 @@ namespace IndDictionary
 		public int saveRecT(topic item)
 		{
 			int result;
-			item.Modification_Time = datesCorrection.toCorrectDate(DateTime.Now.ToString());
+			//item.Modification_Time = datesCorrection.toCorrectDate(DateTime.Now.ToString());
 			if (item.id != 0)
 			{
 				database.Update(item);
@@ -228,7 +228,8 @@ namespace IndDictionary
 			}
 			else
 			{
-                result = database.Insert(item);
+				item.DBID = FBDID;
+				result = database.Insert(item);
                 /*topic? t = database.Table<topic>().FirstOrDefault(r => r.Name == item.Name && r.IsDeleted == true);
 				if (t != null)
 				{
@@ -254,7 +255,7 @@ namespace IndDictionary
 			dict? temp = findOneRecord(id);
 			if (temp == null) return;
 			temp.IsDeleted = true;
-			temp.Modification_Time = datesCorrection.toCorrectDate(DateTime.Now.ToString());
+			//temp.Modification_Time = datesCorrection.toCorrectDate(DateTime.Now.ToString());
 			database.Update(temp);
 			ProgressUpdate();
             Debug.WriteLine("Record '{0}' has deleted", temp.Word);
@@ -266,7 +267,7 @@ namespace IndDictionary
 			//int res = database.Delete<topic>(id);
 			topic? temp = itemsT.First(s => s.Name == Name);
 			temp.IsDeleted = true;
-			temp.Modification_Time = datesCorrection.toCorrectDate(DateTime.Now.ToString());
+			//temp.Modification_Time = datesCorrection.toCorrectDate(DateTime.Now.ToString());
 			database.Update(temp);
 			Debug.WriteLine("Topic '{0}' has deleted", temp.Name);
 			// обновляем кэш
