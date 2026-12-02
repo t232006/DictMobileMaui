@@ -165,7 +165,8 @@ namespace IndDictionary
 		{
 			if (ignoreToggle) return;
 			focusedItem = App.Database.findOneRecord((sender as ExtSwitch)!.ID)!;
-			if (focusedItem != null)
+			if (focusedItem == null) return;
+			if (focusedItem.Usersel == e.Value) return;
 			{
 				focusedItem.Usersel = e.Value;
 				App.Database.saveRecD(focusedItem, true);
@@ -212,6 +213,7 @@ namespace IndDictionary
 				await wvm.LoadAsync();
 			ignoreToggle = true;
 			ListTable.ItemsSource = wvm.WordsList;
+			await Task.Delay(50);
 			ignoreToggle = false;
 			
 			//earlyopen = true;

@@ -292,29 +292,28 @@ namespace IndDictionary
 			string result = "";
 			switch (WhatExectly)
 			{
-				case 1:
+			case 1:
+				{
+					result = showTableDict(true, WhatToShow.alltogether).Count().ToString();
+					break;
+				}
+			case 2:
 					{
-						result = showTableDict(true, WhatToShow.alltogether).Count().ToString();
-						break;
-					}
-				case 2:
-					    {
-						try
-						{
-							result = showTableDict(true, WhatToShow.alltogether).Max(p => p.DateRec).ToString();
-						}
-						catch
-						{
-							result = "none";
-						}
-						break;
-					}
-				case 3:
+					try
 					{
-						result = showTableDict(true, WhatToShow.alltogether).Where(s => s.Usersel == true).Count().ToString();
-						break;
+						result = showTableDict(true, WhatToShow.alltogether).Max(p => p.DateRec).ToString();
 					}
-
+					catch
+					{
+						result = "none";
+					}
+					break;
+				}
+			case 3:
+				{
+					result = showTableDict(true, WhatToShow.alltogether).Where(s => s.Usersel == true).Count().ToString();
+					break;
+				}
 			}
 
 			return result;
@@ -396,8 +395,8 @@ namespace IndDictionary
 			}
 			else
 			{
-				request = "SELECT DISTINCT Name as DaOrTo, count(Name) as Amount FROM Topic left JOIN Dict ON Topic.ID = Dict.Topic " +
-					"where topic.isDeleted=false and dict.isDeleted=false";
+				request = "SELECT DISTINCT Name as DaOrTo, count(Word) as Amount FROM Topic left JOIN Dict ON Topic.ID = Dict.Topic and dict.isDeleted=false " +
+					"where topic.isDeleted=false";
                 if (((App)Application.Current).ShowAll == false) request += " and Usersel=true ";
                 request += " group by Name";
                 return database.Query<DateOrTopicClassAux>(request).OrderByDescending(t => t.DaOrTo);

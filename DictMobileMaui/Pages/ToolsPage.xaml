@@ -133,7 +133,7 @@
                 <HorizontalStackLayout>
                     <CheckBox x:Name="DoSynchronization"
                                             Color="Magenta"
-                                            IsChecked="{Binding Source={x:Static Application.Current}, Path=StartSynchr, Mode=OneWay}"
+                                            IsChecked="{Binding Source={x:Static Application.Current}, Path=StartSynchr, Mode=TwoWay}"
                                             CheckedChanged="onStartSynchr"
                                             Margin="10,0,0,0"/>
 
