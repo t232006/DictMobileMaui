@@ -60,7 +60,8 @@ namespace IndDictionary
 				{
 					App.Database.deleteRecT(s.DaOrTo);
 					PassedList.Remove(s);
-				}
+                    App.TopicsViewModel.GetTopicList();
+                }
 			}     
         }
 		public async void onAddPress(object sender, EventArgs e)

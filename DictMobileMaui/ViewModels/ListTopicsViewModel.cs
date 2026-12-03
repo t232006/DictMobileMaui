@@ -13,7 +13,6 @@ namespace DictMobile.ViewModels
         {
             TopicsList = new ObservableCollection<string>(
                 App.Database.showTableTopic()
-                    .Where(t=>t.IsDeleted==false)
                     .OrderBy(i => i.id)
                     .Select(n => n.Name));
         }
