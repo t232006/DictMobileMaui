@@ -111,7 +111,6 @@ namespace IndDictionary
 
 		async protected void onConfPress(object Sender, EventArgs e)
 		{
-			EditBox.IsToggled = false;
 			if (TopicSpace.SelectedItem != null)
 			{
                 ObservableCollection<dict> found = await App.Database.findRecordsAsync(TempDict.Word, f=>f.Word);
@@ -121,12 +120,12 @@ namespace IndDictionary
 					if (d.Word.IndexOf(TempDict.Word) >= 0) 
 					{
 						bool result=await DisplayAlert($"Phrase '{TempDict.Word}' already presents in dictionary as part of {d.Word}", "Add anyway?", "Yes", "Cancel");
-						if (!result) return;
+							if (!result) return; else break;
 					}	
 					if (d.Translation.IndexOf(TempDict.Translation) >= 0)
 					{
                         bool result = await DisplayAlert($"Phrase '{TempDict.Translation}' already presents in dictionary as part of {d.Translation}", "Add anyway?", "Yes", "Cancel");
-                        if (!result) return;
+							if (!result) return; else break;
                     }
 				}
 				App.Database.saveRecD(TempDict, OldDict, TopicSpace.SelectedItem.ToString()!);

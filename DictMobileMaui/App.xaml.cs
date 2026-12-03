@@ -128,30 +128,50 @@ namespace IndDictionary
         }
         public static async Task<httpResponce> PostAsync()
         {
+            static async Task WriteLogAsync(string record)
+            {
+                StreamWriter sw;
+                Debug.WriteLine(record);
+                try
+                {
+                    using (sw = new(Path.Combine(APPFOLDER, "log.txt"), true))
+                    {
+                        await sw.WriteLineAsync(record);
+                    }
+                }
+                catch (Exception e)
+                {
+                    Debug.WriteLine($"File error {e.Message}");
+                }
+                
+                
+            }
             HttpMethods httpMet = new HttpMethods();
             httpResponce result = new(); httpResponce res = new();
+            
             try
             {
                 res = await httpMet.PostTopicAsync(database.ListTopicToPost());
-                Debug.WriteLine($"====> Topics {result.dictCount} Time: {database.LastPostUpdate}");
                 if (!res.success) throw new Exception(res.message);
                 result.topicCount = res.topicCount;
-
+                string record = $"====> Topics {result.topicCount} Time: {database.LastPostUpdate}";
+                await WriteLogAsync(record);
 
                 res = await httpMet.PostDictAsync(database.ListDictToPost());
-                Debug.WriteLine($"====> Records {result.dictCount} Time: {database.LastPostUpdate}");
                 if (!res.success) throw new Exception(res.message);
                 result.dictCount = res.dictCount;
+                record = $"====> Records {result.dictCount} Time: {database.LastPostUpdate}";
+                await WriteLogAsync(record);
 
                 result.success = true;
 
                 database.LastPostUpdate = DateTime.Now;
-                Preferences.Set($"LastPostUpdateTime{database.BDID}", DateTime.Now);
+                Preferences.Set($"LastPostUpdateTime{database.BDID}", database.LastPostUpdate);
                 return result;
             }
             catch (Exception ex)
             {
-                Debug.WriteLine("error ====>", ex.Message);
+                await WriteLogAsync($"error ====>, {ex.Message}");
                 return result;
             }
         }
