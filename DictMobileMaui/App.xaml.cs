@@ -260,12 +260,13 @@ namespace IndDictionary
         }
         protected override void OnSleep()
         {
-            Task.Run(async () =>
-            {
-                await GetAsync();
-                await PostAsync();
+            if (StartSynchr)
+                Task.Run(async () =>
+                {
+                    await GetAsync();
+                    await PostAsync();
 
-            });
+                });
         }
         protected override void OnResume()
         {

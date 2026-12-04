@@ -172,7 +172,12 @@ namespace IndDictionary
 		}
 		protected override void OnDisappearing()
 		{
-			
+			if (EditBox.IsToggled)
+			{
+				TempDict!.Relevation--;  //editing to not account as relevaton
+				App.Database.saveRecD(TempDict, false);
+				onEditBut(this, new EventArgs()); //close tools buttons
+			}
 			base.OnDisappearing();
 		}
 	}

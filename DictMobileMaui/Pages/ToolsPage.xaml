@@ -137,7 +137,7 @@
                                             CheckedChanged="onStartSynchr"
                                             Margin="10,0,0,0"/>
 
-                    <Label Text="Synchronization upon start"/>
+                    <Label Text="Auto synchronization"/>
                 </HorizontalStackLayout>
             </VerticalStackLayout>
 
