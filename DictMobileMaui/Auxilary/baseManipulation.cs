@@ -73,7 +73,7 @@ namespace IndDictionary
 
 			if (itemsD.Any())
 			{
-                //LastPostUpdate = LastGetUpdate;
+                LastPostUpdate = LastGetUpdate;
                 FBDID = itemsD.Select(d => d.DBID).First();
 			}
 			else

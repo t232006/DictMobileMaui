@@ -94,7 +94,8 @@
                         Style="{StaticResource SmallButton}"
                         ImageSource="cloud_from.png"
                         ContentLayout="Top, 10"
-                        Pressed="onGetSync"/>
+                        Pressed="onGetSync"
+                        IsEnabled="False"/>
                     <Button 
                         Style="{StaticResource SmallButton}"
                         ImageSource="drive_from.png"
@@ -111,7 +112,8 @@
                     <Button ImageSource="cloud_to.png"
                          Style="{StaticResource SmallButton}"
                          ContentLayout="Top, 10"
-                         Pressed="onPostSync"/>
+                         Pressed="onPostSync"
+                         IsEnabled="False"/>
                 </FlexLayout>
                 
             </StackLayout >
