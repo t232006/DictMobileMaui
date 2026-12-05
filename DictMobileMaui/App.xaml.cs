@@ -181,24 +181,25 @@ namespace IndDictionary
             httpResponce result = new();
             try
             {
+                DateTime LocalLastGetUpdate = database.LastGetUpdate;
                 uint? num = database.showTableTopic().First().DBID;
-                List<topic>? t = await httpMet.GetListAsync<topic>(num, datesCorrection.toCorrectDate(database.LastGetUpdate.ToString()));
+                List<topic>? t = await httpMet.GetListAsync<topic>(num, datesCorrection.toCorrectDate(LocalLastGetUpdate.ToString()));
                 if (t != null)
                 {
                     database.WriteTopicFromServer(t);
                     result.topicCount = t.Count;
-                    Debug.WriteLine($"---->Received topics {t.Count} Time: {database.LastGetUpdate}");
+                    Debug.WriteLine($"---->Received topics {t.Count} Time: {LocalLastGetUpdate}");
                 }
 
                 else return result;
 
 
-                List<dict>? d = await httpMet.GetDictAsync(num, datesCorrection.toCorrectDate(database.LastGetUpdate.ToString()));
+                List<dict>? d = await httpMet.GetDictAsync(num, datesCorrection.toCorrectDate(LocalLastGetUpdate.ToString()));
                 if (d != null)
                 {
                     database.WriteDictFromServer(d);
                     result.dictCount = d.Count;
-                    Debug.WriteLine($"------> Received words {t.Count} Time: {database.LastGetUpdate}");
+                    Debug.WriteLine($"------> Received words {t.Count} Time: {LocalLastGetUpdate}");
                 }
 
                 else return result;

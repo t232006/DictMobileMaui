@@ -174,9 +174,12 @@ namespace IndDictionary
 		{
 			if (EditBox.IsToggled)
 			{
-				if (TempDict.Relevation>0)
+				if (TempDict.Relevation > 0)
+				{
 					TempDict!.Relevation--;  //editing to not account as relevaton
-				App.Database.saveRecD(TempDict, false);
+					App.Database.saveRecD(TempDict, false);
+				}
+					
 				onEditBut(this, new EventArgs()); //close tools buttons
 			}
 			base.OnDisappearing();
