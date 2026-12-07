@@ -115,19 +115,17 @@ namespace IndDictionary
 			{
                 ObservableCollection<dict> found = await App.Database.findRecordsAsync(TempDict.Word, f=>f.Word);
 				if (blank)
-				foreach (dict d in found)
-				{
-					if (d.Word.IndexOf(TempDict.Word) >= 0) 
+					if (found[0].Word.IndexOf(TempDict.Word) >= 0) 
 					{
-						bool result=await DisplayAlert($"Phrase '{TempDict.Word}' already presents in dictionary as part of {d.Word}", "Add anyway?", "Yes", "Cancel");
-							if (!result) return; else break;
+						bool result=await DisplayAlert($"Phrase '{TempDict.Word}' already presents in dictionary as part of {found[0].Word}", "Add anyway?", "Yes", "Cancel");
+							if (!result) return; 
 					}	
-					if (d.Translation.IndexOf(TempDict.Translation) >= 0)
+					if (found[0].Translation.IndexOf(TempDict.Translation) >= 0)
 					{
-                        bool result = await DisplayAlert($"Phrase '{TempDict.Translation}' already presents in dictionary as part of {d.Translation}", "Add anyway?", "Yes", "Cancel");
-							if (!result) return; else break;
+                        bool result = await DisplayAlert($"Phrase '{TempDict.Translation}' already presents in dictionary as part of {found[0].Translation}", "Add anyway?", "Yes", "Cancel");
+							if (!result) return; 
                     }
-				}
+				
 				App.Database.saveRecD(TempDict, OldDict, TopicSpace.SelectedItem.ToString()!);
 			}
 			

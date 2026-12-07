@@ -149,15 +149,16 @@ namespace IndDictionary
 			if (item.id != 0)
 			{
 				oldItem.IsDeleted = true;
+				oldItem.Dirty = false;
 				database.Update(oldItem);
-                Debug.WriteLine("==insert_update==>Record '{0}' updatind, old '{1}' is deleted", item.Word, oldItem.Word);
+                Debug.WriteLine($"==insert_update==>Record '{0}' updating, old '{1}' is deleted", item.Word, oldItem.Word);
             }
 			dict? t = database.Table<dict>().FirstOrDefault(r => r.Word == item.Word && r.Translation == item.Translation && r.Topic == item.Topic && r.IsDeleted == true);
 			if (t!=null)
 			{
 				t.IsDeleted = false;
 				id = database.Update(t);
-				Debug.WriteLine("==insert_update==>Record '{0}' exists, isDeleted=false",item.Word);
+				Debug.WriteLine($"==insert_update==>Record '{0}' exists, isDeleted=false",item.Word);
 				return id;
 			}
 			else
@@ -165,11 +166,24 @@ namespace IndDictionary
 				item.DateRec = datesCorrection.toCorrectDate(DateTime.Today.ToString());
 				item.DBID = FBDID;
 				item.IsDeleted = false;
-				
+				dict newItem = new dict
+				{
+					DBID = item.DBID,
+					Word = item.Word,
+					Translation = item.Translation,
+					Topic = item.Topic,
+					Grade = item.Grade,
+					Relevation = item.Relevation,
+					IsDeleted = item.IsDeleted,
+					Usersel = item.Usersel,
+					DateRec = item.DateRec
+				};
+				//item.Modification_Time = null;
+				//item.Dirty = false;
 				try
 				{
-					id = database.Insert(item);
-                    Debug.WriteLine("==insert_update==>Record '{0}' inserted",item.Word);
+					id = database.Insert(newItem);
+					Debug.WriteLine($"==insert_update==>Record '{0}' inserted", item.Word);
                 }
 				catch { }	
 				// обновляем кэш
@@ -255,6 +269,7 @@ namespace IndDictionary
 			dict? temp = findOneRecord(id);
 			if (temp == null) return;
 			temp.IsDeleted = true;
+			temp.Dirty = false;
 			//temp.Modification_Time = datesCorrection.toCorrectDate(DateTime.Now.ToString());
 			database.Update(temp);
 			ProgressUpdate();
@@ -267,6 +282,7 @@ namespace IndDictionary
 			//int res = database.Delete<topic>(id);
 			topic? temp = itemsT.First(s => s.Name == Name);
 			temp.IsDeleted = true;
+			temp.Dirty = false;
 			//temp.Modification_Time = datesCorrection.toCorrectDate(DateTime.Now.ToString());
 			database.Update(temp);
 			Debug.WriteLine("Topic '{0}' has deleted", temp.Name);
@@ -472,7 +488,7 @@ namespace IndDictionary
 			string trueDate = datesCorrection.toCorrectDate(_LastPostUpdate.ToString());
 			string query = $"SELECT d.DBID, Word, Translation, Name as TopicName, DateRec, Score, Usersel, Phrase, Relevation, d.IsDeleted, d.Modification_Time " +
 				$"from dict d join topic t on d.Topic=t.Id " +
-				$"where d.Modification_time>?";
+				$"where d.Dirty=false and d.Modification_time>?";
 
 			return database.Query<DictVM>(query, trueDate);
 		}
@@ -480,7 +496,7 @@ namespace IndDictionary
 		public IEnumerable<topic> ListTopicToPost()
 		{
 			string trueDate = datesCorrection.toCorrectDate(_LastPostUpdate.ToString());
-			string query = $"SELECT DBID, Name, IsDeleted, Modification_Time from topic where Modification_time>?";
+			string query = $"SELECT DBID, Name, IsDeleted, Modification_Time from topic where dirty=false and Modification_time>?";
 			return database.Query<topic>(query, trueDate);
 
 		}
@@ -492,13 +508,15 @@ namespace IndDictionary
 				{
 					if (t.IsDeleted == true)
 					{
-						topic tt = itemsT.First(r => r.Name == t.Name);
+						topic tt = itemsT.First(r => r.Name == t.Name); 
 						tt.IsDeleted = true;
+						tt.Dirty = true;
 						database.Update(tt);
 						Debug.WriteLine("===WriteTopicFromServer===>Topic has deleted");
 					}
 					else
 					{
+						t.Dirty = true;
 						saveRecT(t);
 						Debug.WriteLine("===WriteTopicFromServer===>Topic has written");
 					}
@@ -517,6 +535,7 @@ namespace IndDictionary
 				{
 					if (d.IsDeleted == false)  //new record or topic
 					{
+						d.Dirty = true;
 						saveRecD(d, false);
 						Debug.WriteLine("===WriteDictFromServer===>Record has written");  
 					}
@@ -526,6 +545,7 @@ namespace IndDictionary
 						if (dd != null)
 						{
 							dd.IsDeleted = true;
+							dd.Dirty = true;
 							database.Update(dd);
 							Debug.WriteLine("===WriteDictFromServer===>Record has deleted");
 						}

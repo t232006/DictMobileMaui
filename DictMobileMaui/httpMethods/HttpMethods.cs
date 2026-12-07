@@ -63,7 +63,7 @@ namespace DictMobile.httpMethods
                 int? TopicId = App.Database.showTableTopic().FirstOrDefault(n => n.Name == s.TopicName)?.id;
                 if (TopicId == null)
                 {
-                    App.Database.saveRecT(new topic { Name = s.TopicName });
+                    App.Database.saveRecT(new topic { Name = s.TopicName, Dirty = true });
                     Debug.WriteLine("===GetDictAsync===> no topic name. Creating one");
                     TopicId = App.Database.showTableTopic().First(n => n.Name == s.TopicName).id;
                 }
@@ -79,7 +79,8 @@ namespace DictMobile.httpMethods
                     Phrase = s.Phrase,
                     Relevation = s.Relevation,
                     IsDeleted = s.IsDeleted,
-                    Modification_Time = s.Modification_Time
+                    Modification_Time = s.Modification_Time,
+                    Dirty = true
                 });        
             }
             return Result;

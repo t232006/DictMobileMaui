@@ -22,9 +22,9 @@ namespace DictMobile.models
 		public bool Phrase { get; set; }
 		public byte Relevation { get; set; }
 		public bool IsDeleted { get; set; }
-		public string Modification_Time { get; set; }
+		public string? Modification_Time { get; set; }
 		public uint? DBID { get; set; }
-		bool Spot { get; set; }
+		public bool Dirty { get; set; }
 
         public object Clone()
         {
@@ -40,5 +40,6 @@ namespace DictMobile.models
 		public bool IsDeleted { get; set; }
 		public string Modification_Time { get; set; }
 		public uint? DBID { get; set; }
+		public bool Dirty { get; set; }
 	}
 }

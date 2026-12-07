@@ -20,5 +20,6 @@ namespace DictMobile.models
         public byte Relevation { get; set; }
         public bool IsDeleted { get; set; }
         public string Modification_Time { get; set; }
+        bool Dirty { get; set; }
     }
 }
