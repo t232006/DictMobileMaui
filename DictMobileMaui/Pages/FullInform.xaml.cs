@@ -114,7 +114,8 @@ namespace IndDictionary
 			if (TopicSpace.SelectedItem != null)
 			{
                 ObservableCollection<dict> found = await App.Database.findRecordsAsync(TempDict.Word, f=>f.Word);
-				if (blank)
+				if (found.Count==0) found = await App.Database.findRecordsAsync(TempDict.Translation, f => f.Translation);
+                if (blank && found.Count>0)
 					if (found[0].Word.IndexOf(TempDict.Word) >= 0) 
 					{
 						bool result=await DisplayAlert($"Phrase '{TempDict.Word}' already presents in dictionary as part of {found[0].Word}", "Add anyway?", "Yes", "Cancel");
@@ -125,11 +126,13 @@ namespace IndDictionary
                         bool result = await DisplayAlert($"Phrase '{TempDict.Translation}' already presents in dictionary as part of {found[0].Translation}", "Add anyway?", "Yes", "Cancel");
 							if (!result) return; 
                     }
-				
-				App.Database.saveRecD(TempDict, OldDict, TopicSpace.SelectedItem.ToString()!);
+
+
+				TempDict = App.Database.findOneRecord(App.Database.saveRecD(TempDict, OldDict, TopicSpace.SelectedItem.ToString()!))!; 
 			}
+			try {await Navigation.PopAsync(); } catch (Exception ex) { await DisplayAlert("Error", ex.Message, "OK"); }
 			
-			Navigation.PopAsync();
+
 		}
 
 		protected void onDeclPress(object Sender, EventArgs e)

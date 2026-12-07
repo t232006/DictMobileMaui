@@ -151,14 +151,14 @@ namespace IndDictionary
 				oldItem.IsDeleted = true;
 				oldItem.Dirty = false;
 				database.Update(oldItem);
-                Debug.WriteLine($"==insert_update==>Record '{0}' updating, old '{1}' is deleted", item.Word, oldItem.Word);
+                Debug.WriteLine("==insert_update==>Record '{0}' updating, old '{1}' is deleted", item.Word, oldItem.Word);
             }
 			dict? t = database.Table<dict>().FirstOrDefault(r => r.Word == item.Word && r.Translation == item.Translation && r.Topic == item.Topic && r.IsDeleted == true);
 			if (t!=null)
 			{
 				t.IsDeleted = false;
-				id = database.Update(t);
-				Debug.WriteLine($"==insert_update==>Record '{0}' exists, isDeleted=false",item.Word);
+				id = database.Update(t)>0?t.id:-1;
+				Debug.WriteLine("==insert_update==>Record '{0}' exists, isDeleted=false",item.Word);
 				return id;
 			}
 			else
@@ -182,7 +182,7 @@ namespace IndDictionary
 				//item.Dirty = false;
 				try
 				{
-					id = database.Insert(newItem);
+					id = database.Insert(newItem)>0?newItem.id:-1;
 					Debug.WriteLine($"==insert_update==>Record '{0}' inserted", item.Word);
                 }
 				catch { }	
