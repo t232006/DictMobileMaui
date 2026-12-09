@@ -113,21 +113,23 @@ namespace IndDictionary
 		{
 			if (TopicSpace.SelectedItem != null)
 			{
-                ObservableCollection<dict> found = await App.Database.findRecordsAsync(TempDict.Word, f=>f.Word);
-				if (found.Count==0) found = await App.Database.findRecordsAsync(TempDict.Translation, f => f.Translation);
-                if (blank && found.Count>0)
-					if (found[0].Word.IndexOf(TempDict.Word) >= 0) 
+                ObservableCollection<dict> found;
+				
+                if (blank)
+				{
+					found = await App.Database.findRecordsAsync(TempDict.Word, f => f.Word);
+					if (found.Any())
 					{
 						bool result=await DisplayAlert($"Phrase '{TempDict.Word}' already presents in dictionary as part of {found[0].Word}", "Add anyway?", "Yes", "Cancel");
-							if (!result) return; 
-					}	
-					if (found[0].Translation.IndexOf(TempDict.Translation) >= 0)
+						if (!result) return; 
+					}
+					found = await App.Database.findRecordsAsync(TempDict.Translation, f => f.Translation);
+					if (found.Any())
 					{
-                        bool result = await DisplayAlert($"Phrase '{TempDict.Translation}' already presents in dictionary as part of {found[0].Translation}", "Add anyway?", "Yes", "Cancel");
-							if (!result) return; 
-                    }
-
-
+						bool result = await DisplayAlert($"Phrase '{TempDict.Translation}' already presents in dictionary as part of {found[0].Translation}", "Add anyway?", "Yes", "Cancel");
+						if (!result) return; 
+					}
+                }
 				TempDict = App.Database.findOneRecord(App.Database.saveRecD(TempDict, OldDict, TopicSpace.SelectedItem.ToString()!))!; 
 			}
 			try {await Navigation.PopAsync(); } catch (Exception ex) { await DisplayAlert("Error", ex.Message, "OK"); }
