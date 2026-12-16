@@ -152,10 +152,13 @@ namespace IndDictionary
 
 		protected override void OnAppearing()
 		{
-				
-			//TopicSpace.ItemsSource = TempTop.Select(p => p.Name).ToList();
-			
-			if (!blank)
+
+            //TopicSpace.ItemsSource = TempTop.Select(p => p.Name).ToList();
+            ConfirmItem.IconImageSource = ImageHelper.Recolor("ok.png", App.Current!.Resources["NavigationTextColor"] as Color);
+            DeleteItem.IconImageSource = ImageHelper.Recolor("trash_bin_small.png", App.Current!.Resources["NavigationTextColor"] as Color);
+            CancelItem.IconImageSource = ImageHelper.Recolor("cancel.png", App.Current!.Resources["NavigationTextColor"] as Color);
+            EditItem.IconImageSource = ImageHelper.Recolor("edit1.png", App.Current!.Resources["NavigationTextColor"] as Color);
+            if (!blank)
 			{
                 TempTop = App.Database.showTableTopic();
                 TempDict = this.BindingContext as dict;
