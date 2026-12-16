@@ -6,7 +6,6 @@ using DictMobileMaui.Auxilary;
 using IndDictionary.Converters;
 using Microsoft.Maui.Layouts;
 using System.Collections.ObjectModel;
-using static System.Net.Mime.MediaTypeNames;
 
 namespace IndDictionary
 {
@@ -207,6 +206,7 @@ namespace IndDictionary
         { 
 			base.OnAppearing();
 			wvm = new(((App)Microsoft.Maui.Controls.Application.Current).ShowAll, wts, side);
+			AddButton.IconImageSource = ImageHelper.Recolor("add1.png", App.Current!.Resources["NavigationTextColor"] as Color);
 			if (searchBar.Text!=null)
 				await wvm.Search(searchBar.Text);
 			else

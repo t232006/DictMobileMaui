@@ -28,7 +28,11 @@ namespace IndDictionary
 		protected override void OnAppearing()
 		{
 			DataList.ItemsSource = PassedList;
-			base.OnAppearing();
+            AddBut.IconImageSource = ImageHelper.Recolor("add1.png", App.Current!.Resources["NavigationTextColor"] as Color);
+            DeleteBut.IconImageSource = ImageHelper.Recolor("trash_bin_small.png", App.Current!.Resources["NavigationTextColor"] as Color);
+            SortBut.IconImageSource = ImageHelper.Recolor("sort.png", App.Current!.Resources["NavigationTextColor"] as Color);
+            EditBut.IconImageSource = ImageHelper.Recolor("edit1.png", App.Current!.Resources["NavigationTextColor"] as Color);
+            base.OnAppearing();
 		}
 
 		public void onSelect(object sender, ItemTappedEventArgs e)

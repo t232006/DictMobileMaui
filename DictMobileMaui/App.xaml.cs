@@ -4,7 +4,11 @@ using DictMobile.Pages;
 using DictMobile.ViewModels;
 using IndDictionary.addition;
 using System.Diagnostics;
+using System.Drawing;
 using System.Reflection;
+using Color = Microsoft.Maui.Graphics.Color;
+
+//using Color = System.Drawing.Color;
 using Path = System.IO.Path;
 
 [assembly: XamlCompilation(XamlCompilationOptions.Compile)]
@@ -102,11 +106,25 @@ namespace IndDictionary
 
         public static void LoadDBFirstTime(string dbPath)
         {
+            /*Color BlackWhite(Color color)
+            {
+                byte r = color.R;
+                byte g = color.G;
+                byte b = color.B;
+                double luma = (0.299 * r + 0.587 * g + 0.114 * b) / 255;
+                return luma > 0.5 ? Color.Black : Color.White;
+            }*/
+            
+            
             if (database != null) database.dispose();
             database = new baseManipulation(dbPath);
 
             string baseInfo = $"{database.getInfo(1)}.{database.getInfo(2)}";
             Preferences.Set(databasename, baseInfo);
+
+            Color BackColor = Color.FromArgb($"#{database.BDID:X6}");
+            Current!.Resources["NavigationBarColor"] = BackColor;
+            Current!.Resources["NavigationTextColor"] = BackColor.GetLuminosity() > 0.5? Colors.Black: Colors.White; //BlackWhite(BackColor); 
             //database.LastGetUpdate = database.LastRecordTimeForUpdate; //I dont know is it appropriate do it here or in the property directly
             //Preferences.Set($"LastGetUpdateTime{database.BDID}", database.LastRecordTimeForUpdate);
 
@@ -228,6 +246,7 @@ namespace IndDictionary
         {
             InitializeComponent();
             SetDatabasename();
+
             Database.LastPostUpdate = Preferences.Get($"LastPostUpdateTime{database.BDID}", DateTime.Now);
             //Database.LastGetUpdate = DateTime.Parse("2026-09-04 15:10:48");
             //httpMet = new HttpMethods();
@@ -238,7 +257,6 @@ namespace IndDictionary
 #pragma warning restore CS0618 // Тип или член устарел
 
         }
-
         protected override async void OnStart()
         {
             StartSynchr = Preferences.Get("DoSynchronization", true);

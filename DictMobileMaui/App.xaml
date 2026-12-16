@@ -11,10 +11,10 @@
         <ResourceDictionary Source="/Resources/Styles/Styles.xaml"/>
 
         <ResourceDictionary>
-            <Style TargetType="NavigationPage">
-                <Setter Property="BarBackgroundColor" Value="#3fcc62" />
-                <Setter Property="BarTextColor" Value="White" />
-            </Style>
+            <!--Style TargetType="NavigationPage">
+                <Setter Property="BarBackgroundColor" Value="{DynamicResource NavigationBarColor}" />
+                <Setter Property="BarTextColor" Value="{DynamicResource NavigationTextColor}" />
+            </Style-->
 
             <Style x:Key="BaseStyle" TargetType="Label">
                 <Setter Property="FontSize" Value="14"/>

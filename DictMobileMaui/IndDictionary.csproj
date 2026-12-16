@@ -91,8 +91,6 @@
 
 		<!-- Images -->
 		<MauiImage Include="Resources\Images\*" />
-		<MauiImage Remove="Resources\Images\W.png" />
-
 		<!-- Custom Fonts -->
 		<MauiFont Include="Resources\Fonts\*" />
 
@@ -103,19 +101,15 @@
 	</ItemGroup>
 
 	<ItemGroup>
-		<None Remove="Resources\Images\W.png" />
-	</ItemGroup>
-
-	<ItemGroup>
 		<EmbeddedResource Include="Resources\Raw\dictionary.db">
 			<CopyToOutputDirectory>Never</CopyToOutputDirectory>
 		</EmbeddedResource>
 	</ItemGroup>
 
 	<ItemGroup>
-		<EmbeddedResource Include="Resources\Images\add.png" />
-		<EmbeddedResource Include="Resources\Images\eye.png" />
 		<EmbeddedResource Include="Resources\Raw\dictionary_empty.db" />
+		<EmbeddedResource Include="Resources\Images\*.png"
+                      LogicalName="DictMobile.Images.%(Filename)%(Extension)" />
 	</ItemGroup>
 
 	<ItemGroup>
@@ -128,6 +122,7 @@
 	<ItemGroup>
 		<PackageReference Include="Google.Apis.Auth" Version="1.74.0" />
 		<PackageReference Include="Google.Apis.Drive.v3" Version="1.74.0.4135" />
+		<PackageReference Include="SkiaSharp" Version="4.159.0" />
 		<PackageReference Include="sqlite-net-pcl" Version="1.9.172" />
 		<PackageReference Include="System.Runtime" Version="4.3.1" />
 		<PackageReference Include="Microsoft.Maui.Controls" Version="9.0.120" />
@@ -162,10 +157,6 @@
 			<Generator>ResXFileCodeGenerator</Generator>
 			<LastGenOutput>Resources.Designer.cs</LastGenOutput>
 		</EmbeddedResource>
-	</ItemGroup>
-
-	<ItemGroup>
-	  <MauiImage Update="Resources\Images\dotnet_bot.png" Resize="True" BaseSize="300,185" />
 	</ItemGroup>
 
 	<ItemGroup>

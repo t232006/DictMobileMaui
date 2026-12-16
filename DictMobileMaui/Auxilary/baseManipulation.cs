@@ -11,7 +11,7 @@ namespace IndDictionary
 	public enum WhatToSelect { dates, topics }
 	public class baseManipulation: INotifyPropertyChanged
 	{
-		private uint? FBDID;
+		private uint FBDID;
 		//private bool showAll;
 		private WhatToShow wts;
 		private DateTime _LastPostUpdate;
@@ -42,7 +42,7 @@ namespace IndDictionary
 				typeof(baseManipulation), 0.0);
 
         public DateTime LastPostUpdate { set => _LastPostUpdate = value; get => _LastPostUpdate; }
-        public uint? BDID { get => FBDID; }
+        public uint BDID { get => FBDID; }
 
 		public DateTime LastGetUpdate 
 		{
@@ -74,12 +74,12 @@ namespace IndDictionary
 			if (itemsD.Any())
 			{
                 LastPostUpdate = LastGetUpdate;
-                FBDID = itemsD.Select(d => d.DBID).First();
+                FBDID = (uint)itemsD.Select(d => d.DBID).First()!;
 			}
 			else
 			{
 				Random r = new Random();
-				FBDID = (uint)r.Next(1, 65535);
+				FBDID = (uint)r.Next(1, 16777215);
 			}
 			ProgressUpdate();
 		}
