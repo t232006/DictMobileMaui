@@ -69,14 +69,15 @@ namespace IndDictionary
 					{
 						LineBreakMode = LineBreakMode.TailTruncation,
 						FontSize = 16,
-						Padding = 10
-					};
+						Padding = new Thickness(10, 10, 0, 0)
+                    };
 					Binding bindVisible = new Binding(path: nameof(showSecondField), source: this);
 					Label SecondField = new Label
 					{
-                        LineBreakMode = LineBreakMode.TailTruncation,
-                        FontSize = 16,
-						Padding = 10,
+						LineBreakMode = LineBreakMode.TailTruncation,
+						FontSize = 16,
+						FontAttributes = FontAttributes.Italic,
+						Padding = new Thickness(10,0,0,10)
 					};
 
 					if (_side)
@@ -114,7 +115,7 @@ namespace IndDictionary
 						ColumnDefinitions =
 						{
 							mainCol,
-							secondCol,
+							//secondCol,
 							new ColumnDefinition { Width = new GridLength(0.1, GridUnitType.Star) },   // Switch
 							new ColumnDefinition { Width = new GridLength(0.2, GridUnitType.Star) },   // Indicators
 							new ColumnDefinition { Width = GridLength.Auto },   // Edge
@@ -122,9 +123,11 @@ namespace IndDictionary
                         }
 					};
                     cellLayout.Add(MainField, 0, 0);
-                    cellLayout.Add(SecondField, 1, 0);
-                    cellLayout.Add(extswitch, 2, 0);
-					cellLayout.Add(indicators, 3, 0);
+                    cellLayout.Add(SecondField, 0, 1);
+                    cellLayout.Add(extswitch, 1, 0);
+					cellLayout.SetRowSpan(extswitch, 2);
+					cellLayout.Add(indicators, 2, 0);
+					cellLayout.SetRowSpan(indicators, 2);
                    
                     
                     return new ViewCell { View = cellLayout };
