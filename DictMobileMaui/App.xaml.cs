@@ -1,4 +1,5 @@
-﻿using DictMobile.httpMethods;
+﻿using DictMobile.Databases;
+using DictMobile.httpMethods;
 using DictMobile.models;
 using DictMobile.Pages;
 using DictMobile.ViewModels;
@@ -30,12 +31,14 @@ namespace IndDictionary
     {
         public static string databasename;//!!reset after development
         public const string DEFAULTDATABASENAME = "dictionary_empty.db";    //only for default!
+        public const string OFFLINEDICT = "offlineDict/OfflineDict.db";
         public static string APPFOLDER = FileSystem.AppDataDirectory;
         public static readonly string SECRETFILE = DeviceInfo.Platform == DevicePlatform.Android ?
                                                         "client_secret_mobile.json" :
                                                         "client_secret.json";
 
         static baseManipulation database;
+        public static Offliner offliner;
         private static ListTopicsViewModel topicsViewModel;
         private static WordsViewModel wordsViewModel;
         public static readonly BindableProperty StartSynchrProperty =
@@ -106,15 +109,6 @@ namespace IndDictionary
 
         public static void LoadDBFirstTime(string dbPath)
         {
-            /*Color BlackWhite(Color color)
-            {
-                byte r = color.R;
-                byte g = color.G;
-                byte b = color.B;
-                double luma = (0.299 * r + 0.587 * g + 0.114 * b) / 255;
-                return luma > 0.5 ? Color.Black : Color.White;
-            }*/
-            
             
             if (database != null) database.dispose();
             database = new baseManipulation(dbPath);
@@ -134,13 +128,12 @@ namespace IndDictionary
             get
             {
                 if ((database == null) || (database.toReboot))
-                {
+                { 
                     if (database != null) SetDatabasename();
                     string dbPath = databasename;
                     CopyFilesFromResource(dbPath, DEFAULTDATABASENAME);
-                    LoadDBFirstTime(dbPath);
-
-                }
+                    LoadDBFirstTime(dbPath);                       
+                } 
                 return database!;
             }
         }
@@ -246,6 +239,11 @@ namespace IndDictionary
         {
             InitializeComponent();
             SetDatabasename();
+
+            string offlineDict = Path.Combine(APPFOLDER, OFFLINEDICT);
+            Directory.CreateDirectory(Path.GetDirectoryName(offlineDict));
+            CopyFilesFromResource(offlineDict, "OfflineDict.db");
+            offliner = new Offliner(offlineDict);
 
             Database.LastPostUpdate = Preferences.Get($"LastPostUpdateTime{database.BDID}", DateTime.Now);
             //Database.LastGetUpdate = DateTime.Parse("2026-09-04 15:10:48");

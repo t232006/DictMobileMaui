@@ -98,18 +98,13 @@
 		<MauiAsset Include="Resources\Raw\**" LogicalName="%(RecursiveDir)%(Filename)%(Extension)" />
 		<AndroidResource Remove="Platforms\Android\Resources\xml\network_security_config.xml" />
 		<MauiAsset Remove="Resources\Raw\dictionary_empty.db" />
-	</ItemGroup>
-
-	<ItemGroup>
-		<EmbeddedResource Include="Resources\Raw\dictionary.db">
-			<CopyToOutputDirectory>Never</CopyToOutputDirectory>
-		</EmbeddedResource>
+		<MauiAsset Remove="Resources\Raw\OfflineDict.db" />
 	</ItemGroup>
 
 	<ItemGroup>
 		<EmbeddedResource Include="Resources\Raw\dictionary_empty.db" />
-		<EmbeddedResource Include="Resources\Images\*.png"
-                      LogicalName="DictMobile.Images.%(Filename)%(Extension)" />
+		<EmbeddedResource Include="Resources\Raw\OfflineDict.db" />
+		<EmbeddedResource Include="Resources\Images\*.png" LogicalName="DictMobile.Images.%(Filename)%(Extension)" />
 	</ItemGroup>
 
 	<ItemGroup>
@@ -157,6 +152,12 @@
 			<Generator>ResXFileCodeGenerator</Generator>
 			<LastGenOutput>Resources.Designer.cs</LastGenOutput>
 		</EmbeddedResource>
+	</ItemGroup>
+
+	<ItemGroup>
+	  <MauiAsset Update="Resources\Raw\rus-eng\rus-eng.index">
+	    <CopyToOutputDirectory>Never</CopyToOutputDirectory>
+	  </MauiAsset>
 	</ItemGroup>
 
 	<ItemGroup>

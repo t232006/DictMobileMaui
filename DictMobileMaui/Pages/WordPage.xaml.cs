@@ -1,5 +1,6 @@
 
 
+using DictMobile.Databases;
 using DictMobile.models;
 using DictMobile.ViewModels;
 using DictMobileMaui.Auxilary;
@@ -30,7 +31,7 @@ namespace IndDictionary
         }
 		WhatToShow wts = WhatToShow.alltogether;
 		ListView ListTable;
-		SearchBar searchBar;
+		//SearchBar searchBar;
         CancellationTokenSource _cts;
         ObservableCollection<dict> items;
 		WordsViewModel wvm ;
@@ -136,10 +137,9 @@ namespace IndDictionary
 				
 			};
             NavigationButtons navButtons = new NavigationButtons(this);
-			searchBar = new SearchBar();
-			searchBar.TextChanged += Searching;
+			
 			ListTable.ItemTapped += OnPress;
-			MainStack.Add(searchBar, 0, 0);
+			//MainStack.Add(searchBar, 0, 0);
 			MainStack.Add(ListTable, 0, 1);
 			MainStack.Add(navButtons, 0, 2);
             string visualState = DeviceDisplay.MainDisplayInfo.Orientation == DisplayOrientation.Landscape ? "Landscape" : "Portrait";
@@ -179,8 +179,16 @@ namespace IndDictionary
 			FullInform fullinform = new FullInform(true);
 			await Navigation.PushAsync(fullinform);
 		}
-        
-		protected async void Searching(Object sender, TextChangedEventArgs e)
+        protected async void OfflineSearch(object sender, EventArgs e)
+        {
+			var result = App.offliner.findRussian(searchBar.Text);
+			if (result.Count == 0)
+				result = App.offliner.findEnglish(searchBar.Text);
+			ListTable.ItemsSource = result;
+
+        }
+
+        protected async void Searching(Object sender, TextChangedEventArgs e)
         {
             _cts?.Cancel();
             _cts = new CancellationTokenSource();

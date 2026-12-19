@@ -1,11 +1,12 @@
 ﻿using DictMobile.models;
+using IndDictionary;
 using IndDictionary.addition;
 using SQLite;
 using System.Collections.ObjectModel;
 using System.ComponentModel;
 using System.Diagnostics;
 
-namespace IndDictionary
+namespace DictMobile.Databases
 {
 	public enum WhatToShow { words, phrases, alltogether }
 	public enum WhatToSelect { dates, topics }

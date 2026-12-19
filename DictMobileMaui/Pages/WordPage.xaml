@@ -21,6 +21,11 @@
             <RowDefinition Height="88*"/>
             <RowDefinition Height="Auto"/>
         </Grid.RowDefinitions>
+        <SearchBar Grid.Column="0" 
+                   Grid.Row="0" 
+                   x:Name="searchBar" 
+                   TextChanged="Searching"
+                   SearchButtonPressed="OfflineSearch"/>
     </Grid>
 
 

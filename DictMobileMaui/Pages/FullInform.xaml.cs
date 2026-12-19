@@ -150,7 +150,7 @@ namespace IndDictionary
 			Navigation.PopAsync();
 		}
 
-		protected override void OnAppearing()
+		protected override async void OnAppearing()
 		{
 
             //TopicSpace.ItemsSource = TempTop.Select(p => p.Name).ToList();
@@ -165,6 +165,8 @@ namespace IndDictionary
 
 				App.TopicsViewModel.CurrentDict = TempDict!;
 				TempDict!.Relevation++;
+				var found = await App.Database.findRecordsAsync(TempDict.Word, f => f.Word);
+				if (found.Any())
 				App.Database.saveRecD(TempDict, false);	
 			}
 			else
