@@ -14,6 +14,7 @@ namespace IndDictionary
 		dict TempDict, OldDict;
 		bool blank;
 		//bool editable = false;
+		ObservableCollection<dict> found;
 		IEnumerable<topic> TempTop;
 		ToolbarItem ConfirmItem;
 		ToolbarItem CancelItem;
@@ -113,7 +114,7 @@ namespace IndDictionary
 		{
 			if (TopicSpace.SelectedItem != null)
 			{
-                ObservableCollection<dict> found;
+                //ObservableCollection<dict> found;
 				
                 if (blank)
 				{
@@ -164,10 +165,13 @@ namespace IndDictionary
                 TempDict = this.BindingContext as dict;
 
 				App.TopicsViewModel.CurrentDict = TempDict!;
-				TempDict!.Relevation++;
-				var found = await App.Database.findRecordsAsync(TempDict.Word, f => f.Word);
-				if (found.Any())
-				App.Database.saveRecD(TempDict, false);	
+				
+				found = await App.Database.findRecordsAsync(TempDict.Word, f => f.Word);
+				if (found.Any())		//if 
+				{
+                    TempDict!.Relevation++;
+					App.Database.saveRecD(TempDict, false);	
+                }
 			}
 			else
 			{

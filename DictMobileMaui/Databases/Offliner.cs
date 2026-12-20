@@ -34,7 +34,7 @@ namespace DictMobile.Databases
             //List<Rus_eng> temp = 
             //    return RusEng.Where(e => e.word == Russian).Select((w,t)=> new { w.word, t.translation }).ToList();
             return (from i in RusEng
-                   where i.word == Russian
+                   where i.word == Russian.ToLower()
                    select new dict
                    { 
                       Word = i.word,
@@ -45,7 +45,7 @@ namespace DictMobile.Databases
         public List<dict> findRussian(string English)
         {
             return EngRus
-                .Where(e => e.word == English)
+                .Where(e => e.word == English.ToLower())
                 .Select((e)=>new dict{ Word = e.translation, Translation = e.word }) //opposit 
                 .ToList();
         }

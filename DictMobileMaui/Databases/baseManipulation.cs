@@ -226,7 +226,7 @@ namespace DictMobile.Databases
 		{
 			if (item == null) return -1;
 
-			int TopicID = database.Table<topic>().Where(t => t.Name == topic).Select(t => t.id).FirstOrDefault();
+			int TopicID = database.Table<topic>().Where(t => t.Name == topic && t.IsDeleted==false).Select(t => t.id).FirstOrDefault();
 			item.Topic = TopicID;
 
 			return insert_update(item!, oldItem);

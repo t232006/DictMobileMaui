@@ -44,20 +44,8 @@ namespace IndDictionary
 		public WordPage(bool _side)
 		{
             var mainCol = new ColumnDefinition();
-            mainCol.SetBinding(ColumnDefinition.WidthProperty, new Binding(nameof(showSecondField), source: this,
-                converter: new ShowToWidthConverter
-                {
-                    WhenShown = new GridLength(1, GridUnitType.Star),
-                    WhenHidden = new GridLength(1.5, GridUnitType.Star)
-                }));
-
-            var secondCol = new ColumnDefinition();
-            secondCol.SetBinding(ColumnDefinition.WidthProperty, new Binding(nameof(showSecondField), source: this,
-                converter: new ShowToWidthConverter
-                {
-                    WhenShown = new GridLength(0.5, GridUnitType.Star),
-                    WhenHidden = new GridLength(0)
-                }));
+			mainCol.Width = new GridLength(1.5, GridUnitType.Star);
+            
             InitializeComponent();
 			side = _side;
             fullinform = new FullInform(false);
@@ -106,10 +94,9 @@ namespace IndDictionary
 					
 					VerticalStackLayout indicators = new()
 					{
-                       Children = {relevationIndicator, rateIndicator} 
+						VerticalOptions = LayoutOptions.Center,
+						Children = {relevationIndicator, rateIndicator} 
                     };
-					//indicators.Children.Add(indicators);
-					//indicators.Children.Add(relevationIndicatior);
 
 					cellLayout = new Grid
 					{
@@ -129,12 +116,10 @@ namespace IndDictionary
 					cellLayout.SetRowSpan(extswitch, 2);
 					cellLayout.Add(indicators, 2, 0);
 					cellLayout.SetRowSpan(indicators, 2);
-                   
-                    
+ 
                     return new ViewCell { View = cellLayout };
                 }
 				)
-				
 			};
             NavigationButtons navButtons = new NavigationButtons(this);
 			
