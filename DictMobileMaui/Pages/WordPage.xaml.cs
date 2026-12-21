@@ -104,7 +104,7 @@ namespace IndDictionary
 						{
 							mainCol,
 							//secondCol,
-							new ColumnDefinition { Width = new GridLength(0.1, GridUnitType.Star) },   // Switch
+							new ColumnDefinition { Width = new GridLength(50, GridUnitType.Absolute)},   // Switch
 							new ColumnDefinition { Width = new GridLength(0.2, GridUnitType.Star) },   // Indicators
 							new ColumnDefinition { Width = GridLength.Auto },   // Edge
 
