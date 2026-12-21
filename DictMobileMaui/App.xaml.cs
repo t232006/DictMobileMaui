@@ -45,6 +45,15 @@ namespace IndDictionary
             BindableProperty.Create(nameof(StartSynchr),
                 typeof(bool),
                 typeof(App), true);
+
+        protected override Window CreateWindow(IActivationState? activationState)
+        {
+            return new Window(MainPage)
+            {
+                Title = "DictMobile"
+            };
+        }
+
         public bool StartSynchr
         {
             get => (bool)GetValue(StartSynchrProperty);
