@@ -8,7 +8,7 @@
     <ContentPage.ToolbarItems>
         <ToolbarItem Clicked="onApplyPress"        
              IconImageSource="ok.png"
-             x:Name="EditBut" />
+             x:Name="ApplayBut" />
         <ToolbarItem Clicked="onDeletePress"
              IconImageSource="trash_bin_small.png"
              x:Name="DeleteBut" />

@@ -32,7 +32,7 @@ namespace IndDictionary
             AddBut.IconImageSource = ImageHelper.Recolor("add1.png", App.Current!.Resources["NavigationTextColor"] as Color);
             DeleteBut.IconImageSource = ImageHelper.Recolor("trash_bin_small.png", App.Current!.Resources["NavigationTextColor"] as Color);
             SortBut.IconImageSource = ImageHelper.Recolor("sort.png", App.Current!.Resources["NavigationTextColor"] as Color);
-            EditBut.IconImageSource = ImageHelper.Recolor("edit1.png", App.Current!.Resources["NavigationTextColor"] as Color);
+            ApplayBut.IconImageSource = ImageHelper.Recolor("ok.png", App.Current!.Resources["NavigationTextColor"] as Color);
             base.OnAppearing();
 		}
 
