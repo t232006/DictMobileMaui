@@ -39,14 +39,7 @@
                 <Setter Property="BackgroundColor" Value="#3fcc62"/>
             </Style>
             
-            <Color x:Key="BackgroundLight">#FFFFFF</Color>
-            <Color x:Key="BackgroundDark">#121212</Color>
-
-            <Color x:Key="TextLight">#000000</Color>
-            <Color x:Key="TextDark">#FFFFFF</Color>
-
-            <Color x:Key="PrimaryLight">#0066CC</Color>
-            <Color x:Key="PrimaryDark">#4DA8FF</Color>
+            
         </ResourceDictionary>
     </Application.Resources>    
 </Application>

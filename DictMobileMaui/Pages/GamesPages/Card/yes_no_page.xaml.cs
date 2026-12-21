@@ -10,9 +10,11 @@ namespace IndDictionary
         IDispatcherTimer timer;
         short ta = 0;
         short rec;
+        bool hardMode = true;   //wrong answer drops the progress
         public Yes_No_Page()
         {
             // === Нижний Grid (Yes_No_Progress) ===
+            
             Yes_No_Progress = new Grid
             {
                 BackgroundColor = Application.Current.RequestedTheme == AppTheme.Dark
@@ -106,6 +108,11 @@ namespace IndDictionary
             {
                 ta--;
                 TrueAnswers.Text = ta.ToString();
+            }
+            if (hardMode)
+            {
+                TimerBar.Progress = 0;
+                ta = 0;
             }
             ShowMistake();
             

@@ -24,6 +24,17 @@
             <VerticalStackLayout>
 
 
+                <Button x:Name="PinButton" 
+                        Text="&#x1f4CC;" 
+                        HeightRequest="10" 
+                        WidthRequest="10" 
+                        CornerRadius="20"
+                        BackgroundColor="{AppThemeBinding Dark={StaticResource BackgroundDark},
+                                                Light={StaticResource BackgroundLight}}"
+                        TextColor="{AppThemeBinding Dark={StaticResource TextDark},
+                                                Light={StaticResource TextLight}}"
+                        
+                        Clicked="onPinClick"/>
                 <ListView x:Name="Sections" x:FieldModifier="public"
                           ItemsSource="{StaticResource Key=SectionsArray}"
                           ItemSelected="onSelected">

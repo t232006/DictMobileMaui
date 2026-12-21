@@ -6,6 +6,7 @@
              xmlns:res="clr-namespace:IndDictionary.addition"
              x:Name="contPage"
              Title="Dictionary">
+    
     <ContentPage.ToolbarItems>
         <ToolbarItem x:Name="showSecond" Clicked="OnShowTranslation" Text="W"/>
         <ToolbarItem Clicked="OnAddPressed"

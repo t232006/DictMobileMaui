@@ -1,11 +1,11 @@
-﻿using System;
+﻿using Microsoft.Maui.Controls;
+using Microsoft.Maui.Controls.Xaml;
+using System;
 using System.Collections.Generic;
 using System.Linq;
+using System.Net.NetworkInformation;
 using System.Text;
 using System.Threading.Tasks;
-
-using Microsoft.Maui.Controls;
-using Microsoft.Maui.Controls.Xaml;
 
 namespace IndDictionary
 {
@@ -18,8 +18,23 @@ namespace IndDictionary
 		public Flyout_Page()
         {
             InitializeComponent();
+
             //FlyoutLayoutBehavior = FlyoutLayoutBehavior.Popover;
+            if (DeviceInfo.Current.Platform == DevicePlatform.WinUI)
+                FlyoutLayoutBehavior = FlyoutLayoutBehavior.Popover;
             Detail = new NavigationPage(new WordPage(false));
+        }
+        protected void onPinClick(object sender, EventArgs e)
+        {
+            bool pin = FlyoutLayoutBehavior != FlyoutLayoutBehavior.Split;
+            PinButton.Text = !pin ? "\U0001F4CC" : "\U0001F4CD";
+
+            FlyoutLayoutBehavior = pin
+                ? FlyoutLayoutBehavior.Split
+                : FlyoutLayoutBehavior.Popover;
+
+            if (!pin)
+                IsPresented = false;
         }
         protected void onSelected(object sender, SelectedItemChangedEventArgs e)
         {
@@ -51,9 +66,12 @@ namespace IndDictionary
                     }
             }
             actPage = (byte)e.SelectedItemIndex;
-			//Detail = new NavigationPage(new WordPage(transl));
-			//IsPresented = false;
-		}
+            //Detail = new NavigationPage(new WordPage(transl));
+            //IsPresented = false;
+            if (FlyoutLayoutBehavior == FlyoutLayoutBehavior.Popover
+        || DeviceInfo.Current.Idiom == DeviceIdiom.Phone)
+                IsPresented = false;
+        }
         protected void onModeChanged(object sender, EventArgs e)
         {
             Xmode = ModePicker.SelectedIndex==0? false: true;
@@ -61,4 +79,5 @@ namespace IndDictionary
 		}
 
 	}
+
 }
