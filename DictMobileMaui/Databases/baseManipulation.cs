@@ -164,7 +164,7 @@ namespace DictMobile.Databases
 			}
 			else
 			{
-				item.DateRec = datesCorrection.toCorrectDate(DateTime.Today.ToString());
+				//item.DateRec = datesCorrection.toCorrectDate(DateTime.Today.ToString());
 				item.DBID = FBDID;
 				item.IsDeleted = false;
 				dict newItem = new dict
@@ -205,7 +205,7 @@ namespace DictMobile.Databases
 			}
 			else
 			{
-				item.DateRec = datesCorrection.toCorrectDate(DateTime.Today.ToString());
+				//item.DateRec = datesCorrection.toCorrectDate(DateTime.Today.ToString());a
 				item.DBID = FBDID;
 				item.IsDeleted = false;
 				int id = database.Insert(item);
@@ -347,8 +347,9 @@ namespace DictMobile.Databases
 
                 database.Execute(
                     "insert into dict (Word, Translation, Topic, DateRec, Score, Usersel, Phrase, Relevation, Spot, isDeleted, Modification_Time, DBID) " +
-                    "select Word, Translation, (select distinct id from topic where name=?), DateRec, Score, false, Phrase, Relevation, Spot, false, ?, DBID " +
-                    "from dict where usersel=true",
+                    "with insTopic as (select distinct id from topic where name=?)" +
+					"select Word, Translation, (select * from insTopic), DateRec, Score, false, Phrase, Relevation, Spot, false, ?, DBID " +
+                    "from dict where usersel=true and topic not in insTopic",
                     Topic, curTime);
 
                 database.Execute(
