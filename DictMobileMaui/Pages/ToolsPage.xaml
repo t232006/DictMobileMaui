@@ -30,7 +30,10 @@
                             <Setter TargetName="SelectSpace"
                                     Property="Orientation"
                                     Value="Horizontal"/>
-                            
+                            <Setter TargetName="GreenButtons"
+                                    Property="HorizontalOptions"
+                                    Value="StartAndExpand"/>
+
                         </VisualState.Setters>
                     </VisualState>
                     <VisualState Name="NormalHeight">
@@ -44,7 +47,10 @@
                             <Setter TargetName="SelectSpace"
                                     Property="Orientation"
                                     Value="Vertical"/>
-                                 
+                            <Setter TargetName="GreenButtons"
+                                    Property="HorizontalOptions"
+                                    Value="Center"/>        
+
                         </VisualState.Setters>
                     </VisualState>
 
@@ -86,8 +92,9 @@
                     HorizontalOptions="Start" VerticalOptions="Start" Pressed="onGoPress"/>
                 </Grid>
                 <FlexLayout Direction="Row" 
+                            x:Name="GreenButtons"
                             Wrap="Wrap"
-                            HorizontalOptions="StartAndExpand"
+                            HorizontalOptions="Center"
                             JustifyContent="Center"
                             >
                     <Button
