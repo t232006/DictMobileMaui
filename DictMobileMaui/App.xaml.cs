@@ -242,7 +242,6 @@ namespace IndDictionary
         {
             await PostAsync();                //send data if was unable do it last time (didn't have internet connection)
             await GetAsync();
-
         }
         public App()
         {
@@ -257,15 +256,17 @@ namespace IndDictionary
             Database.LastPostUpdate = Preferences.Get($"LastPostUpdateTime{database.BDID}", DateTime.Now);
             //Database.LastGetUpdate = DateTime.Parse("2026-09-04 15:10:48");
             //httpMet = new HttpMethods();
-
-
 #pragma warning disable CS0618 // Тип или член устарел
             MainPage = new LoadingPage();
 #pragma warning restore CS0618 // Тип или член устарел
 
         }
-        protected override async void OnStart()
+        public async Task DoSyncronization()
         {
+#pragma warning disable CS0618 // Тип или член устарел
+            if (MainPage is not LoadingPage)
+                MainPage = new LoadingPage();
+#pragma warning restore CS0618 // Тип или член устарел
             StartSynchr = Preferences.Get("DoSynchronization", true);
             if (StartSynchr)
             {
@@ -283,6 +284,10 @@ namespace IndDictionary
                     MainPage = new Flyout_Page();
                 }
             } else MainPage = new Flyout_Page();
+        }
+        protected override async void OnStart()
+        {
+            await DoSyncronization();
         }
         protected override void OnSleep()
         {

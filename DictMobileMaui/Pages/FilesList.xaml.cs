@@ -1,13 +1,4 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Collections.ObjectModel;
-using System.ComponentModel;
-using System.IO;
-using System.Linq;
-using System.Threading.Tasks;
-using System.Windows.Input;
-using Microsoft.Maui.Controls;
-using Microsoft.Maui.Controls.Xaml;
+﻿
 
 namespace IndDictionary.Pages
 {
@@ -24,9 +15,6 @@ namespace IndDictionary.Pages
 		public FilesList()
 		{
 			InitializeComponent();
-			//DirectoryInfo AppDir = new DirectoryInfo(App.APPFOLDER);
-			//FList.ItemsSource = Directory.GetFiles(App.APPFOLDER).Select(fi=>Path.GetFileName(fi));
-			//App.Current.Properties.Remove("dbPath");
 			this.BindingContext = this;
 			PageRefresh();
 			
@@ -77,7 +65,7 @@ namespace IndDictionary.Pages
 			}
 			PageRefresh();
 		}
-		protected void OnOpen(Object Sender, EventArgs e)
+		protected async void OnOpen(Object Sender, EventArgs e)
 		{
 			Button button = (Button)Sender;
 			string filename = (button.CommandParameter as BaseInfo)!.filename;
@@ -90,8 +78,11 @@ namespace IndDictionary.Pages
 			
 			App.TopicsViewModel.GetTopicList();
 			App.Database.ResetSelection();
-			Task.Run(async ()=> { await App.GetAsync();});
-			Navigation.PopAsync();
+			await Task.Run(async ()=> { await App.GetAsync();});
+			if (Application.Current is App app)
+				await app.DoSyncronization();	
+			await Navigation.PopAsync();
+			
 			//App.MainPage = new NavigationPage(new MainPage());
 		}
 	}
