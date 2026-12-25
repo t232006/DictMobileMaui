@@ -97,14 +97,11 @@
                             HorizontalOptions="Center"
                             JustifyContent="Center"
                             >
-                    <Button
-                        Style="{StaticResource SmallButton}"
+                    <Button Style="{StaticResource SmallButton}"
                         ImageSource="cloud_from.png"
                         ContentLayout="Top, 10"
-                        Pressed="onGetSync"
-                        IsEnabled="False"/>
-                    <Button 
-                        Style="{StaticResource SmallButton}"
+                        Pressed="onGetSync"/>
+                    <Button Style="{StaticResource SmallButton}"
                         ImageSource="drive_from.png"
                         ContentLayout="Top, 10"
                         Pressed="OnSynchr"/>
@@ -119,8 +116,7 @@
                     <Button ImageSource="cloud_to.png"
                          Style="{StaticResource SmallButton}"
                          ContentLayout="Top, 10"
-                         Pressed="onPostSync"
-                         IsEnabled="False"/>
+                         Pressed="onPostSync"/>
                 </FlexLayout>
                 
             </StackLayout >

@@ -236,6 +236,8 @@ namespace IndDictionary
                 return result;
             }
             result.success = true;
+            database.LastGetUpdate = DateTime.Now;
+            Preferences.Set($"LastGetUpdateTime{database.BDID}", database.LastGetUpdate);
             return result;
         }
         private async Task StartResume()
@@ -254,6 +256,7 @@ namespace IndDictionary
             offliner = new Offliner(offlineDict);
 
             Database.LastPostUpdate = Preferences.Get($"LastPostUpdateTime{database.BDID}", DateTime.Now);
+            Database.LastGetUpdate = Preferences.Get($"LastGetUpdateTime{database.BDID}", DateTime.Now);
             //Database.LastGetUpdate = DateTime.Parse("2026-09-04 15:10:48");
             //httpMet = new HttpMethods();
 #pragma warning disable CS0618 // Тип или член устарел

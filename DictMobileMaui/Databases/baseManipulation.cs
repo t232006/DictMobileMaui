@@ -16,6 +16,7 @@ namespace DictMobile.Databases
 		//private bool showAll;
 		private WhatToShow wts;
 		private DateTime _LastPostUpdate;
+		private DateTime _LastGetUpdate;
 
 		private double _progress;
 		public double Progress
@@ -43,18 +44,8 @@ namespace DictMobile.Databases
 				typeof(baseManipulation), 0.0);
 
         public DateTime LastPostUpdate { set => _LastPostUpdate = value; get => _LastPostUpdate; }
+		public DateTime LastGetUpdate { set => _LastGetUpdate = value; get => _LastGetUpdate; }
         public uint BDID { get => FBDID; }
-
-		public DateTime LastGetUpdate 
-		{
-			get
-			{
-				DateTime last1 = DateTime.Parse(itemsD.Max(mt => mt.Modification_Time)!);
-                DateTime last2 = DateTime.Parse(itemsT.Max(mt => mt.Modification_Time)!);
-				return (last1 > last2) ? last1 : last2;
-            }
-		}
-
 		SQLiteConnection database;
 		public bool toReboot = false;
 		List<dict> itemsD;
@@ -74,7 +65,7 @@ namespace DictMobile.Databases
 
 			if (itemsD.Any())
 			{
-                LastPostUpdate = LastGetUpdate;
+                //LastPostUpdate = LastGetUpdate;
                 FBDID = (uint)itemsD.Select(d => d.DBID).First()!;
 			}
 			else
@@ -205,7 +196,7 @@ namespace DictMobile.Databases
 			}
 			else
 			{
-				//item.DateRec = datesCorrection.toCorrectDate(DateTime.Today.ToString());a
+				//item.DateRec = datesCorrection.toCorrectDate(DateTime.Today.ToString());
 				item.DBID = FBDID;
 				item.IsDeleted = false;
 				int id = database.Insert(item);

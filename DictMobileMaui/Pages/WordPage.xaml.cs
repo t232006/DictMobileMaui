@@ -51,8 +51,9 @@ namespace IndDictionary
             fullinform = new FullInform(false);
             ListTable = new ListView
 			{
-				//ItemsSource = Data(_side),
-				ItemTemplate = new DataTemplate(() =>
+                //ItemsSource = Data(_side),
+                HasUnevenRows = true,
+                ItemTemplate = new DataTemplate(() =>
 				{
 					Label MainField = new Label
 					{
