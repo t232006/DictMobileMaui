@@ -133,7 +133,7 @@ namespace IndDictionary
                 }
 				TempDict = App.Database.findOneRecord(App.Database.saveRecD(TempDict, OldDict, TopicSpace.SelectedItem.ToString()!))!; 
 			}
-			try {await Navigation.PopAsync(); } catch (Exception ex) { await DisplayAlert("Error", ex.Message, "OK"); }
+			try {await Navigation.PopAsync(); } catch (Exception ex) { await DisplayAlert(ex.Message, "Error",  "OK"); }
 			
 
 		}

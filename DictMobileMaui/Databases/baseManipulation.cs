@@ -167,26 +167,26 @@ namespace DictMobile.Databases
 				//item.DateRec = datesCorrection.toCorrectDate(DateTime.Today.ToString());
 				item.DBID = FBDID;
 				item.IsDeleted = false;
-				dict newItem = new dict
-				{
-					DBID = item.DBID,
-					Word = item.Word,
-					Translation = item.Translation,
-					Topic = item.Topic,
-					Grade = item.Grade,
-					Relevation = item.Relevation,
-					IsDeleted = item.IsDeleted,
-					Usersel = item.Usersel,
-					DateRec = item.DateRec
-				};
 				//item.Modification_Time = null;
 				//item.Dirty = false;
 				try
 				{
+					dict newItem = new dict
+					{
+						DBID = item.DBID,
+						Word = item.Word,
+						Translation = item.Translation,
+						Topic = item.Topic,
+						Grade = item.Grade,
+						Relevation = item.Relevation,
+						IsDeleted = item.IsDeleted,
+						Usersel = item.Usersel,
+						DateRec = item.DateRec
+					};
 					id = database.Insert(newItem)>0?newItem.id:-1;
 					Debug.WriteLine($"==insert_update==>Record '{0}' inserted", item.Word);
                 }
-				catch { }	
+				catch (Exception e){ Debug.WriteLine(e.ToString()); }	
 				// обновляем кэш
 				itemsD = database.Table<dict>().Where(d => d.IsDeleted == false).ToList();
 				return id;
