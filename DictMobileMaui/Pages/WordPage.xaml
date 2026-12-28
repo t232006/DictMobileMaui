@@ -15,7 +15,8 @@
         <ToolbarItem x:Name="SortDateButton" Clicked="OnSortDate"
                      IconImageSource="date.png"/>
         <ToolbarItem x:Name="SortNameButton" Clicked="OnSortName"
-                     IconImageSource="alphabet.png"/>
+                     IconImageSource="alphabet.png"
+                     IsEnabled="False"/>
 
     </ContentPage.ToolbarItems>
     <Grid x:Name="MainStack"

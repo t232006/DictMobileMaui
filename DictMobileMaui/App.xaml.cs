@@ -195,8 +195,15 @@ namespace IndDictionary
                 return result;
             }
         }
+        public static event Action<uint>? onIter;
         public static async Task<httpResponce> GetAsync()
         {
+            //uint progress;
+            void _onIter(uint _progress)
+            {
+                onIter?.Invoke(_progress);
+            }
+            database.onIteration += _onIter;
             HttpMethods httpMet = new HttpMethods();
             httpResponce result = new();
             try
@@ -235,6 +242,7 @@ namespace IndDictionary
                 }
                 return result;
             }
+            finally { database.onIteration -= _onIter; }
             result.success = true;
             database.LastGetUpdate = DateTime.Now;
             Preferences.Set($"LastGetUpdateTime{database.BDID}", database.LastGetUpdate);

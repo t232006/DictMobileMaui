@@ -520,21 +520,26 @@ namespace DictMobile.Databases
 			}
 			itemsT = database.Table<topic>().Where(d => d.IsDeleted == false).ToList();
 		}
+		public event Action<uint> onIteration;
 		public void WriteDictFromServer(List<dict> dict)
 		{
+			uint recordCount = (uint)dict.Count;
+			uint iteration = 0;
 			foreach (dict d in dict)
 			{
+				iteration++;
 				try
 				{
+					dict? dd = itemsD.FirstOrDefault(r => r.Word == d.Word && r.Translation == d.Translation && r.Topic == d.Topic);
 					if (d.IsDeleted == false)  //new record or topic
 					{
+						if (dd != null) continue; // not to insert existing record
 						d.Dirty = true;
 						saveRecD(d, false);
 						Debug.WriteLine("===WriteDictFromServer===>Record has written");  
 					}
 					else
 					{
-						dict? dd = itemsD.FirstOrDefault(r => r.Word == d.Word && r.Translation == d.Translation && r.Topic == d.Topic);
 						if (dd != null)
 						{
 							dd.IsDeleted = true;
@@ -552,7 +557,8 @@ namespace DictMobile.Databases
 					database.Update(dd);
                     Debug.WriteLine("UNIQUE on WriteDictServer"); 
 				}
-				;
+				uint progress = (recordCount << 16) | iteration;
+				onIteration?.Invoke(progress);
 			}
 			itemsD = database.Table<dict>().Where(d => d.IsDeleted == false).ToList();
 

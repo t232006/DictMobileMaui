@@ -132,15 +132,25 @@ namespace IndDictionary
                 //	Preferences.Set("LastPostUpdateTime", DateTime.Now);
             }
         }
+		
 		protected async void onGetSync(object sender, EventArgs e)
 		{
-			httpResponce hr;
+			void forProgressBar(uint progress)
+			{
+				uint progressSpread = progress >> 16;
+				uint iternumber = progress & 0XFFFF;
+				CloudProgress.Progress = iternumber / progressSpread;
+			}
+			App.onIter += forProgressBar;
+            CloudProgress.IsVisible = true;
+            httpResponce hr;
             hr = await App.GetAsync();
 			if (hr.success)
             {
 				if ((hr.topicCount != null) || (hr.dictCount != 0))
 					await DisplayAlert("Receiving", $"Topics received: {hr.topicCount};\nRecords received: {hr.dictCount}", "OK");
             }
+			CloudProgress.IsVisible = false;
         }
 		protected async void SaveToCloud(object sender, EventArgs e)
 		{

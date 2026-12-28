@@ -91,35 +91,38 @@
                     <Button x:Name="GoButton" Text="Go" BackgroundColor="SlateBlue" IsVisible="False" Style="{StaticResource GoButton}"
                     HorizontalOptions="Start" VerticalOptions="Start" Pressed="onGoPress"/>
                 </Grid>
-                <FlexLayout Direction="Row" 
-                            x:Name="GreenButtons"
-                            Wrap="Wrap"
-                            HorizontalOptions="Center"
-                            JustifyContent="Center"
-                            >
-                    <Button Style="{StaticResource SmallButton}"
-                        ImageSource="cloud_from.png"
-                        ContentLayout="Top, 10"
-                        Pressed="onGetSync"
-                        IsEnabled="True"/>
-                    <Button Style="{StaticResource SmallButton}"
-                        ImageSource="drive_from.png"
-                        ContentLayout="Top, 10"
-                        Pressed="OnSynchr"/>
-                    <Button  ImageSource="folder_small.png"                        
-                         Style="{StaticResource SmallButton}" 
-                         Pressed="OpenLibrary"
-                         ContentLayout="Top, 10"/>
-                    <Button  ImageSource="drive_to.png"
-                         Style="{StaticResource SmallButton}"
-                         ContentLayout="Top, 10"
-                         Pressed="SaveToCloud"/>
-                    <Button ImageSource="cloud_to.png"
-                         Style="{StaticResource SmallButton}"
-                         ContentLayout="Top, 10"
-                         Pressed="onPostSync"
-                         IsEnabled="True"/>
-                </FlexLayout>
+                <VerticalStackLayout>
+                    <ProgressBar x:Name="CloudProgress" IsVisible="False"/>
+                    <FlexLayout Direction="Row" 
+                                x:Name="GreenButtons"
+                                Wrap="Wrap"
+                                HorizontalOptions="Center"
+                                JustifyContent="Center"
+                                >
+                        <Button Style="{StaticResource SmallButton}"
+                            ImageSource="cloud_from.png"
+                            ContentLayout="Top, 10"
+                            Pressed="onGetSync"
+                            IsEnabled="True"/>
+                        <Button Style="{StaticResource SmallButton}"
+                            ImageSource="drive_from.png"
+                            ContentLayout="Top, 10"
+                            Pressed="OnSynchr"/>
+                        <Button  ImageSource="folder_small.png"                        
+                             Style="{StaticResource SmallButton}" 
+                             Pressed="OpenLibrary"
+                             ContentLayout="Top, 10"/>
+                        <Button  ImageSource="drive_to.png"
+                             Style="{StaticResource SmallButton}"
+                             ContentLayout="Top, 10"
+                             Pressed="SaveToCloud"/>
+                        <Button ImageSource="cloud_to.png"
+                             Style="{StaticResource SmallButton}"
+                             ContentLayout="Top, 10"
+                             Pressed="onPostSync"
+                             IsEnabled="True"/>
+                    </FlexLayout>
+                </VerticalStackLayout>
                 
             </StackLayout >
             <VerticalStackLayout>

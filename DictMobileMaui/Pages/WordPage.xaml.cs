@@ -198,7 +198,7 @@ namespace IndDictionary
             {
                 await Task.Delay(300, token); // debounce
                 //var text = e.NewTextValue;
-				await wvm.Search(e.NewTextValue);
+		await wvm.Search(e.NewTextValue);
 				await Sort();
                 
             }
@@ -214,7 +214,7 @@ namespace IndDictionary
 					? result.OrderBy(f => f.Translation).ToList()
 					: result.OrderBy(f => f.Word).ToList();
 			else
-				sorted = result.OrderBy(f => f.DateRec).ToList();
+				sorted = result.OrderByDescending(f => f.DateRec).ToList();
 
             MainThread.BeginInvokeOnMainThread(() =>
             {
