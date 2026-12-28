@@ -225,6 +225,9 @@
 
     <Style TargetType="ProgressBar">
         <Setter Property="ProgressColor" Value="{AppThemeBinding Light={StaticResource Primary}, Dark={StaticResource White}}" />
+        <Setter Property="HeightRequest" Value="17"/>
+        <Setter Property="Margin" Value="5,10,5,10"/>
+        <Setter Property="VerticalOptions" Value="Fill"/>
         <Setter Property="VisualStateManager.VisualStateGroups">
             <VisualStateGroupList>
                 <VisualStateGroup x:Name="CommonStates">
