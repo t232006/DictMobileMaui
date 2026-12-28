@@ -12,7 +12,11 @@
         <ToolbarItem Clicked="OnAddPressed"
                      IconImageSource="add1.png"
                      x:Name="AddButton"/>
-        
+        <ToolbarItem x:Name="SortDateButton" Clicked="OnSortDate"
+                     IconImageSource="date.png"/>
+        <ToolbarItem x:Name="SortNameButton" Clicked="OnSortName"
+                     IconImageSource="alphabet.png"/>
+
     </ContentPage.ToolbarItems>
     <Grid x:Name="MainStack"
       BackgroundColor="{AppThemeBinding Dark={StaticResource BackgroundDark},

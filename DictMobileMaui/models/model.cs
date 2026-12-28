@@ -16,7 +16,7 @@ namespace DictMobile.models
 		public string Translation { get; set; }
 		public int? Topic { get; set; }
 		[Indexed]
-		public string DateRec { get=>dateRec; set { dateRec = value.Remove(10); }  }
+		public string DateRec { get=>dateRec.Remove(10); set { dateRec = value.Remove(10); }  }
 		//public string DateRec { get; set; }
 		[Column ("Score")]
 		public byte Grade { get; set; }

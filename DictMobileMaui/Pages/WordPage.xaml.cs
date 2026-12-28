@@ -16,6 +16,7 @@ namespace IndDictionary
 	{
 		dict focusedItem;
 		bool side;
+		bool _byDate;
 		bool ignoreToggle = false;
 		FullInform fullinform;
 		bool _showSecondField = false;
@@ -41,7 +42,21 @@ namespace IndDictionary
 			showSecondField = !showSecondField;
 			showSecond.Text=showSecondField?"W-T":"W";
 		}
-		public WordPage(bool _side)
+        protected async void OnSortDate(object? Sender, EventArgs e)
+        {
+			_byDate = true;
+			SortDateButton.IsEnabled = false;
+			SortNameButton.IsEnabled = true;
+			await Sort();
+        }
+		protected async void OnSortName(object? Sender, EventArgs e)
+		{
+			_byDate = false;
+            SortDateButton.IsEnabled = true;
+			SortNameButton.IsEnabled = false;
+            await Sort();
+        } 
+        public WordPage(bool _side)
 		{
             var mainCol = new ColumnDefinition();
 			mainCol.Width = new GridLength(1.5, GridUnitType.Star);
@@ -184,19 +199,28 @@ namespace IndDictionary
                 await Task.Delay(300, token); // debounce
                 //var text = e.NewTextValue;
 				await wvm.Search(e.NewTextValue);
-                var result = wvm.WordsList;
-
-                var sorted = side
-                    ? result.OrderBy(f => f.Translation).ToList()
-                    : result.OrderBy(f => f.Word).ToList();
-
-                MainThread.BeginInvokeOnMainThread(() =>
-                {
-                    items = new ObservableCollection<dict>(sorted);
-                    ListTable.ItemsSource = items;
-                });
+				await Sort();
+                
             }
             catch (TaskCanceledException) { }
+        }
+
+		private async Task Sort()
+		{
+            var result = wvm.WordsList;
+			List<dict> sorted;
+			if (!_byDate)
+				sorted = side
+					? result.OrderBy(f => f.Translation).ToList()
+					: result.OrderBy(f => f.Word).ToList();
+			else
+				sorted = result.OrderBy(f => f.DateRec).ToList();
+
+            MainThread.BeginInvokeOnMainThread(() =>
+            {
+                items = new ObservableCollection<dict>(sorted);
+                ListTable.ItemsSource = items;
+            });
         }
 
         protected async override void OnAppearing()
@@ -204,7 +228,9 @@ namespace IndDictionary
 			base.OnAppearing();
 			wvm = new(((App)Microsoft.Maui.Controls.Application.Current).ShowAll, wts, side);
 			AddButton.IconImageSource = ImageHelper.Recolor("add1.png", App.Current!.Resources["NavigationTextColor"] as Color);
-			if (searchBar.Text!=null)
+			SortNameButton.IconImageSource = ImageHelper.Recolor("alphabet.png", App.Current!.Resources["NavigationTextColor"] as Color);
+            SortDateButton.IconImageSource = ImageHelper.Recolor("date.png", App.Current!.Resources["NavigationTextColor"] as Color);
+            if (searchBar.Text!=null)
 				await wvm.Search(searchBar.Text);
 			else
 				await wvm.LoadAsync();
