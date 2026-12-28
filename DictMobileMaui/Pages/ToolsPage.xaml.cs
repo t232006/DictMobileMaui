@@ -142,15 +142,25 @@ namespace IndDictionary
 				CloudProgress.Progress = iternumber / progressSpread;
 			}
 			App.onIter += forProgressBar;
-            CloudProgress.IsVisible = true;
-            httpResponce hr;
-            hr = await App.GetAsync();
-			if (hr.success)
-            {
-				if ((hr.topicCount != null) || (hr.dictCount != 0))
-					await DisplayAlert("Receiving", $"Topics received: {hr.topicCount};\nRecords received: {hr.dictCount}", "OK");
-            }
-			CloudProgress.IsVisible = false;
+			try
+			{
+
+				CloudProgress.IsVisible = true;
+				httpResponce hr;
+				hr = await App.GetAsync();
+				if (hr.success)
+				{
+					if ((hr.topicCount != null) || (hr.dictCount != 0))
+						await DisplayAlert("Receiving", $"Topics received: {hr.topicCount};\nRecords received: {hr.dictCount}", "OK");
+				}
+			}
+			finally
+			{
+				CloudProgress.IsVisible = false;
+				App.onIter -= forProgressBar;
+
+			}
+
         }
 		protected async void SaveToCloud(object sender, EventArgs e)
 		{

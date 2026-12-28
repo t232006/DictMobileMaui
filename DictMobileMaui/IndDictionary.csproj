@@ -39,14 +39,14 @@
 		<AndroidSigningKeyStore>mynew.keystore</AndroidSigningKeyStore>
 
 		<!-- Windows packaging -->
-		<GenerateAppInstallerFile>False</GenerateAppInstallerFile>
+		<GenerateAppInstallerFile>True</GenerateAppInstallerFile>
 		<AppxPackageSigningEnabled>True</AppxPackageSigningEnabled>
 		<PackageCertificateThumbprint>E2F53C61F66D02F44D4C6948F8127075C92EDF26</PackageCertificateThumbprint>
 		<AppxPackageSigningTimestampDigestAlgorithm>SHA256</AppxPackageSigningTimestampDigestAlgorithm>
-		<AppxAutoIncrementPackageRevision>True</AppxAutoIncrementPackageRevision>
+		<AppxAutoIncrementPackageRevision>False</AppxAutoIncrementPackageRevision>
 		<AppxSymbolPackageEnabled>False</AppxSymbolPackageEnabled>
 		<GenerateTestArtifacts>True</GenerateTestArtifacts>
-		<HoursBetweenUpdateChecks>0</HoursBetweenUpdateChecks>
+		<HoursBetweenUpdateChecks>1344</HoursBetweenUpdateChecks>
 
 		
 
@@ -55,6 +55,10 @@
 		
 
 		<AssemblyVersion>1.5.0.0</AssemblyVersion>
+
+		
+
+		<AppInstallerUri>https://github.com/t232006/DictMobileMaui</AppInstallerUri>
 	</PropertyGroup>
 
 	<PropertyGroup Condition="'$(Configuration)|$(TargetFramework)|$(Platform)'=='Release|net9.0-android|AnyCPU'">

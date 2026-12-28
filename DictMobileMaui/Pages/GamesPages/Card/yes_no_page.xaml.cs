@@ -22,6 +22,7 @@ namespace IndDictionary
                     : (Color)Application.Current.Resources["BackgroundLight"],
                 ColumnDefinitions =
                 {
+                    new ColumnDefinition { Width = 10},
                     new ColumnDefinition { Width = GridLength.Auto },
                     new ColumnDefinition { Width = GridLength.Auto },
                     new ColumnDefinition { Width = GridLength.Auto },
@@ -37,7 +38,7 @@ namespace IndDictionary
                 Text = "0",
                 Style = (Style)Application.Current.Resources["var5Text"]   
             };
-            Grid.SetColumn(TrueAnswers, 0);
+            Grid.SetColumn(TrueAnswers, 1);
             Yes_No_Progress.Children.Add(TrueAnswers);
 
             // "/"
@@ -46,7 +47,7 @@ namespace IndDictionary
                 Text = "/",
                 Style = (Style)Application.Current.Resources["var5Text"]
             };
-            Grid.SetColumn(slashLabel, 1);
+            Grid.SetColumn(slashLabel, 2);
             Yes_No_Progress.Children.Add(slashLabel);
 
             // CurrentRecord
@@ -55,7 +56,7 @@ namespace IndDictionary
                 Text = "0",
                 Style = (Style)Application.Current.Resources["var5Text"]
             };
-            Grid.SetColumn(CurrentRecord, 2);
+            Grid.SetColumn(CurrentRecord, 3);
             Yes_No_Progress.Children.Add(CurrentRecord);
 
             // TimerBar
@@ -64,7 +65,7 @@ namespace IndDictionary
                 //Progress = 0.9,
                 HeightRequest = 10,
             };
-            Grid.SetColumn(TimerBar, 4);
+            Grid.SetColumn(TimerBar, 5);
             Yes_No_Progress.Children.Add(TimerBar);
 
             // Добавляем нижний Grid во вторую строку

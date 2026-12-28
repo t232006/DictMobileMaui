@@ -9,14 +9,14 @@
     
     <ContentPage.ToolbarItems>
         <ToolbarItem x:Name="showSecond" Clicked="OnShowTranslation" Text="W"/>
-        <ToolbarItem Clicked="OnAddPressed"
-                     IconImageSource="add1.png"
-                     x:Name="AddButton"/>
         <ToolbarItem x:Name="SortDateButton" Clicked="OnSortDate"
                      IconImageSource="date.png"/>
         <ToolbarItem x:Name="SortNameButton" Clicked="OnSortName"
                      IconImageSource="alphabet.png"
                      IsEnabled="False"/>
+        <ToolbarItem Clicked="OnAddPressed"
+                     IconImageSource="add1.png"
+                     x:Name="AddButton"/>
 
     </ContentPage.ToolbarItems>
     <Grid x:Name="MainStack"

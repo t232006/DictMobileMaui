@@ -6,7 +6,7 @@
         
     </ContentPage.Resources>
     
-    <Grid RowDefinitions="15,*"
+    <Grid RowDefinitions="25,*"
           BackgroundColor="{AppThemeBinding Dark={StaticResource BackgroundDark},
                                              Light={StaticResource BackgroundLight}}">
         <!-- ProgressBar -->
@@ -30,8 +30,8 @@
             <ProgressBar x:Name="LoadingProgress" 
                      Progress="{Binding Progress}"
                      IsVisible="True"
-                     Margin="5,10,5,0">
-        </ProgressBar>
+                     />
+
         </StackLayout>
         
         <!-- Контентная область для дочерних классов -->
