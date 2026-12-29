@@ -128,9 +128,8 @@ namespace IndDictionary
             Color BackColor = Color.FromArgb($"#{database.BDID:X6}");
             Current!.Resources["NavigationBarColor"] = BackColor;
             Current!.Resources["NavigationTextColor"] = BackColor.GetLuminosity() > 0.5? Colors.Black: Colors.White; //BlackWhite(BackColor); 
-            //database.LastGetUpdate = database.LastRecordTimeForUpdate; //I dont know is it appropriate do it here or in the property directly
-            //Preferences.Set($"LastGetUpdateTime{database.BDID}", database.LastRecordTimeForUpdate);
-
+            Database.LastPostUpdate = Preferences.Get($"LastPostUpdateTime{database.BDID}", DateTime.Now);
+            Database.LastGetUpdate = Preferences.Get($"LastGetUpdateTime{database.BDID}", DateTime.Now);
         }
         public static baseManipulation Database
         {
@@ -263,26 +262,22 @@ namespace IndDictionary
             CopyFilesFromResource(offlineDict, "OfflineDict.db");
             offliner = new Offliner(offlineDict);
 
-            Database.LastPostUpdate = Preferences.Get($"LastPostUpdateTime{database.BDID}", DateTime.Now);
-            Database.LastGetUpdate = Preferences.Get($"LastGetUpdateTime{database.BDID}", DateTime.Now);
             //Database.LastGetUpdate = DateTime.Parse("2026-09-04 15:10:48");
             //httpMet = new HttpMethods();
 #pragma warning disable CS0618 // Тип или член устарел
-            MainPage = new LoadingPage();
+            MainPage = new Flyout_Page();
 #pragma warning restore CS0618 // Тип или член устарел
 
         }
         public async Task DoSyncronization()
         {
-#pragma warning disable CS0618 // Тип или член устарел
-            if (MainPage is not LoadingPage)
-                MainPage = new LoadingPage();
-#pragma warning restore CS0618 // Тип или член устарел
+
             StartSynchr = Preferences.Get("DoSynchronization", true);
             if (StartSynchr)
             {
                 try
                 {
+                    MainPage = new LoadingPage();
                     await StartResume();          // ждём завершения синхронизации
                 }
                 catch (Exception ex)
@@ -294,7 +289,7 @@ namespace IndDictionary
                     // Только после синхронизации показываем основную страницу
                     MainPage = new Flyout_Page();
                 }
-            } else MainPage = new Flyout_Page();
+            } //else MainPage = new Flyout_Page();
         }
         protected override async void OnStart()
         {

@@ -78,10 +78,10 @@ namespace IndDictionary.Pages
 			
 			App.TopicsViewModel.GetTopicList();
 			App.Database.ResetSelection();
-			await Task.Run(async ()=> { await App.GetAsync();});
+			//await Task.Run(async ()=> { await App.GetAsync();});
+			await Navigation.PopAsync();
 			if (Application.Current is App app)
 				await app.DoSyncronization();	
-			await Navigation.PopAsync();
 			
 			//App.MainPage = new NavigationPage(new MainPage());
 		}

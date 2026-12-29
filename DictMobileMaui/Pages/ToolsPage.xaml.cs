@@ -139,7 +139,7 @@ namespace IndDictionary
 			{
 				uint progressSpread = progress >> 16;
 				uint iternumber = progress & 0XFFFF;
-				CloudProgress.Progress = iternumber / progressSpread;
+				CloudProgress.Progress = (double) iternumber / progressSpread;
 			}
 			App.onIter += forProgressBar;
 			try
